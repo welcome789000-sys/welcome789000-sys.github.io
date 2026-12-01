@@ -1,0 +1,129 @@
+{
+ "steps": [
+  {
+   "step": "0 raw",
+   "rule": "rows in the file as downloaded",
+   "action": "starting point",
+   "rows": 541909,
+   "value_gbp": 9747747.93
+  },
+  {
+   "step": "1 duplicates",
+   "rule": "every column identical to an earlier row",
+   "action": "dropped (kept the first copy)",
+   "rows": 5268,
+   "value_gbp": 21740.98
+  },
+  {
+   "step": "2 adjustments",
+   "rule": "invoice number starts with A (accounting 'Adjust bad debt')",
+   "action": "excluded, not a sale",
+   "rows": 3,
+   "value_gbp": -11062.06
+  },
+  {
+   "step": "3 non-merchandise",
+   "rule": "stock code is postage, manual entry, fees, discount line, samples or gift voucher (list in clean.py)",
+   "action": "excluded from product sales",
+   "rows": 2941,
+   "value_gbp": -34249.15
+  },
+  {
+   "step": "4 cancellations",
+   "rule": "invoice number starts with C (credit note)",
+   "action": "moved to the returns table, kept for return analysis",
+   "rows": 8668,
+   "value_gbp": -475901.16
+  },
+  {
+   "step": "5 zero or negative",
+   "rule": "sale invoice but quantity <= 0 or unit price <= 0 (stock write-offs, free items, no customer)",
+   "action": "excluded",
+   "rows": 2492,
+   "value_gbp": 0.0
+  },
+  {
+   "step": "6 sold and cancelled same day",
+   "rule": "same customer, product and quantity cancelled within 24 hours of the sale (includes the 74,215 and 80,995 unit lines)",
+   "action": "both the sale and its cancellation excluded",
+   "rows": 637,
+   "value_gbp": 330309.01
+  },
+  {
+   "step": "7 missing CustomerID (sales)",
+   "rule": "CustomerID blank on a sale line",
+   "action": "KEPT in revenue, excluded from customer-level numbers",
+   "rows": 131387,
+   "value_gbp": 1509991.68
+  },
+  {
+   "step": "8 descriptions",
+   "rule": "stock code with several spellings of the description",
+   "action": "set to the most common description for that code",
+   "rows": 7042,
+   "value_gbp": null
+  },
+  {
+   "step": "9 clean sales",
+   "rule": "lines used for analysis",
+   "action": "final",
+   "rows": 521900,
+   "value_gbp": 9916910.31
+  },
+  {
+   "step": "9 returns kept",
+   "rule": "cancellation lines used for return analysis",
+   "action": "final",
+   "rows": 8031,
+   "value_gbp": -183369.52
+  }
+ ],
+ "returns": {
+  "return_lines": 8031,
+  "return_lines_with_customer": 7869,
+  "matched_to_an_earlier_sale": 6836,
+  "median_days_after_sale": 11.0,
+  "share_over_30_days": 0.2282,
+  "share_over_90_days": 0.0796,
+  "value_gbp": -183369.52,
+  "note": "Approximate. The file has no link between a credit note and the original invoice, so a return is matched to the latest earlier sale of the same product to the same customer."
+ },
+ "headline": {
+  "raw_quantity_x_price_all_rows_gbp": 9747747.93,
+  "clean_gross_sales_gbp": 9916910.31,
+  "returns_gbp": 183369.52,
+  "net_sales_gbp": 9733540.79,
+  "invoices": 19708,
+  "customers_known": 4333,
+  "share_of_sales_value_without_customer_id": 0.1523,
+  "share_of_sales_lines_without_customer_id": 0.2517,
+  "top10pct_customers_share_of_known_sales": 0.6009,
+  "customers_with_2plus_invoices": 0.6522,
+  "uk_share_of_sales": 0.8471,
+  "date_from": "2010-12-01 08:26:00",
+  "date_to": "2011-12-09 12:50:00",
+  "monthly_sales_gbp": {
+   "2010-12": 772121.0,
+   "2011-01": 590851.0,
+   "2011-02": 507590.0,
+   "2011-03": 687125.0,
+   "2011-04": 513672.0,
+   "2011-05": 739766.0,
+   "2011-06": 696791.0,
+   "2011-07": 686755.0,
+   "2011-08": 719669.0,
+   "2011-09": 1023777.0,
+   "2011-10": 1090993.0,
+   "2011-11": 1442317.0,
+   "2011-12": 445483.0
+  },
+  "sales_by_weekday_gbp": {
+   "Friday": 1557692.0,
+   "Monday": 1673386.0,
+   "Sunday": 794665.0,
+   "Thursday": 2115003.0,
+   "Tuesday": 1998842.0,
+   "Wednesday": 1777324.0
+  }
+ }
+}
