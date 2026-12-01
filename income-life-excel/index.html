@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Income and life expectancy (Excel) | Ahmed Thabet</title><meta name="description" content="Excel workbook comparing GDP per capita and life expectancy in Egypt and four countries, World Bank data."><style>body{font-family:Georgia,'Times New Roman',serif;background:#faf7f2;color:#222;line-height:1.7;margin:0}
+.w{max-width:720px;margin:0 auto;padding:0 22px}
+a{color:#9a3f1c}
+h1,h2,h3{font-weight:600;line-height:1.25}
+nav{padding:22px 0;font-family:system-ui,Arial,sans-serif;font-size:15px;display:flex;gap:20px;border-bottom:1px solid #e4ddd0}
+nav b{margin-right:auto}
+nav a{color:#444;text-decoration:none}
+h1{font-size:2.1rem;margin:46px 0 8px}
+h2{font-size:1.35rem;margin:44px 0 10px}
+p{margin:0 0 14px}
+.muted{color:#6b645a}
+ul{padding-left:20px}li{margin-bottom:6px}
+.note{background:#f0e9db;padding:12px 16px;font-size:.95rem;border-left:3px solid #b5542d}
+table{border-collapse:collapse;width:100%;font-family:system-ui,Arial,sans-serif;font-size:14px}
+td,th{padding:7px 10px;border-bottom:1px solid #e4ddd0;text-align:left}
+svg{width:100%;height:auto;margin:10px 0 4px}
+footer{margin:60px 0 40px;padding-top:18px;border-top:1px solid #e4ddd0;font-size:.9rem;color:#6b645a}
+@media(max-width:520px){nav{flex-wrap:wrap;gap:10px}h1{font-size:1.7rem}}
+pre{background:#f0e9db;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.5;border-radius:2px}</style></head><body><div class="w"><nav><b>Ahmed Thabet</b><a href="../">Home</a><a href="../#contact">Contact</a></nav><h1>Egypt and four countries: income and life expectancy</h1>
+<p class="muted">Excel workbook with real World Bank data</p>
+<h2>The question</h2>
+<p>Egypt's income per person grew a lot between 2000 and 2022. Did people also live longer, compared with Morocco, Turkiye, Saudi Arabia and Jordan?</p>
+<h2>The workbook</h2>
+<p><a href="egypt_vs_peers.xlsx">Download egypt_vs_peers.xlsx</a>. It has three sheets. <b>Data</b>: 115 rows (5 countries, 2000 to 2022) of GDP per capita, life expectancy and population. <b>Summary</b>: a table that pulls the 2000 and 2022 numbers with SUMIFS formulas, computes the change, and has a bar chart. <b>Trend</b>: GDP per capita for every year, also by formula, with a line chart. All numbers on the sheets are formulas, so if you change the data they update. I did not use a pivot table, only formulas and charts.</p>
+<h2>What I found</h2>
+<ul>
+<li>GDP per capita in Egypt went from <b>$1,366</b> to <b>$4,233</b> (plus 210%). Saudi Arabia grew 229% and Jordan 203%. Morocco grew the least, 131%.</li>
+<li>Life expectancy in Egypt rose only <b>3.7 years</b> (67.3 to 71.0), the smallest gain of the five. Morocco gained 8.4 years.</li>
+<li>In 2022 Egypt has the <b>lowest life expectancy</b> of the five (71.0 years) even though its income per person is higher than Morocco's.</li>
+<li>Egypt has <b>112.6 million</b> people, which is 40.5% of the five countries together.</li>
+</ul>
+<h2>Life expectancy gain, 2000 to 2022</h2><svg viewBox="0 0 640 230" role="img" aria-label="Life expectancy gain 2000 to 2022"><text x="0" y="27" font-size="14" fill="#222">Morocco</text><rect x="120" y="10" width="380.0" height="24" fill="#b5542d"/><text x="508.0" y="28" font-size="13" fill="#333">+8.4 years</text><text x="0" y="71" font-size="14" fill="#222">Turkiye</text><rect x="120" y="54" width="257.9" height="24" fill="#b5542d"/><text x="385.9" y="72" font-size="13" fill="#333">+5.7 years</text><text x="0" y="115" font-size="14" fill="#222">Jordan</text><rect x="120" y="98" width="235.2" height="24" fill="#b5542d"/><text x="363.2" y="116" font-size="13" fill="#333">+5.2 years</text><text x="0" y="159" font-size="14" fill="#222">Saudi Arabia</text><rect x="120" y="142" width="212.6" height="24" fill="#b5542d"/><text x="340.6" y="160" font-size="13" fill="#333">+4.7 years</text><text x="0" y="203" font-size="14" fill="#222">Egypt</text><rect x="120" y="186" width="167.4" height="24" fill="#7a2e12"/><text x="295.4" y="204" font-size="13" fill="#333">+3.7 years</text></svg>
+<h2>Numbers</h2><div style="overflow-x:auto"><table><tr><th>Country</th><th>GDP per capita 2000</th><th>2022</th><th>Change</th><th>Life exp. 2000</th><th>2022</th></tr><tr><td>Egypt</td><td>1,366</td><td>4,233</td><td>210%</td><td>67.3</td><td>71.0</td></tr><tr><td>Morocco</td><td>1,499</td><td>3,463</td><td>131%</td><td>66.8</td><td>75.2</td></tr><tr><td>Turkiye</td><td>4,199</td><td>10,898</td><td>160%</td><td>71.9</td><td>77.6</td></tr><tr><td>Saudi Arabia</td><td>11,715</td><td>38,510</td><td>229%</td><td>72.6</td><td>77.3</td></tr><tr><td>Jordan</td><td>1,571</td><td>4,754</td><td>203%</td><td>71.9</td><td>77.1</td></tr></table></div>
+<p class="muted">GDP per capita in current US dollars.</p>
+<h2>Limits</h2>
+<p>GDP per capita here is in current dollars, not adjusted for prices, and it is an average, so it says nothing about how income is shared. Changes in a currency's value against the dollar also move the dollar figure. Five countries and two variables cannot show what causes a longer life. Next step: add health spending and compare it with the gain.</p>
+<h2>Tools</h2>
+<p>Excel functions SUMIFS, number formats and charts, built with the openpyxl Python library and recalculated in LibreOffice to check the values. Source: World Bank, World Development Indicators (NY.GDP.PCAP.CD, SP.DYN.LE00.IN, SP.POP.TOTL), <a href="https://data.worldbank.org">data.worldbank.org</a>. <a href="countries.csv">countries.csv</a> is the same data as a plain file.</p><footer>Ahmed Thabet, Rashid, Egypt</footer></div><script data-goatcounter="https://ahmedthabet.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
