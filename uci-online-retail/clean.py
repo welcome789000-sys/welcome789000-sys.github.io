@@ -22,7 +22,7 @@ cols = ["InvoiceNo", "StockCode", "Description", "Quantity", "InvoiceDate", "Uni
 # 1 exact duplicates
 dup = df.duplicated(subset=cols, keep="first")
 step("1 duplicates", "every column identical to an earlier row", "dropped (kept the first copy)", dup.sum(), df[dup].value.sum())
-df[dup].to_csv("out/removed_duplicates.csv", index=False)
+df[dup][["row_id", "InvoiceNo", "StockCode", "Quantity", "UnitPrice", "CustomerID"]].to_csv("out/removed_duplicates.csv", index=False)  # compact: the other columns are identical to the kept copy
 df = df[~dup].copy()
 
 # 2 invoice numbers starting with A (bad debt adjustments)
@@ -137,14 +137,18 @@ top_prod = df.groupby("StockCode").value.sum().sort_values(ascending=False).head
 pp = df[df.StockCode.isin(top_prod)].groupby(["month", "cg", "StockCode"]).agg(rev=("value", "sum"), units=("Quantity", "sum")).reset_index()
 names = {k: desc[k] for k in top_prod}
 hw = df.assign(wd=df.InvoiceDate.dt.dayofweek, hr=df.InvoiceDate.dt.hour).groupby(["wd", "hr"]).value.sum().round(0).reset_index()
-data = {
+main = {
     "months": months, "countries": cgs,
     "mc": [[months.index(r.month), cgs.index(r.cg), round(r.rev, 2), int(r.inv), int(r.units)] for r in mc.itertuples()],
     "ret": [[months.index(r.month), cgs.index(r.cg), round(-r.value, 2)] for r in rc.itertuples()],
-    "prod": [[months.index(r.month), cgs.index(r.cg), r.StockCode, round(r.rev, 2), int(r.units)] for r in pp.itertuples()],
-    "names": names, "heat": [[int(r.wd), int(r.hr), float(r.value)] for r in hw.itertuples()],
+    "names": names, "heat": [[int(r.wd), int(r.hr), int(r.value)] for r in hw.itertuples()],
 }
-json.dump(data, open("out/dashboard_data.json", "w"), separators=(",", ":"))
+prod = [[months.index(r.month), cgs.index(r.cg), r.StockCode, int(round(r.rev)), int(r.units)] for r in pp.itertuples()]
+json.dump(main, open("out/dashboard_data_main.json", "w"), separators=(",", ":"))
+# products are split in two files so each stays small (the dashboard loads both)
+half = len(prod) // 2
+json.dump(prod[:half], open("out/dashboard_data_products_1.json", "w"), separators=(",", ":"))
+json.dump(prod[half:], open("out/dashboard_data_products_2.json", "w"), separators=(",", ":"))
 json.dump({"steps": log, "returns": ret_info, "headline": headline}, open("out/cleaning_log.json", "w"), indent=1)
 
 # pivot-style tables (pandas pivot_table), saved as CSV
