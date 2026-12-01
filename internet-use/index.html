@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internet use in Egypt | Ahmed Thabet</title><meta name="description" content="Internet use in Egypt compared with Morocco, Turkiye, Saudi Arabia and Jordan, 2000 to 2023, from World Bank data."><style>body{font-family:Georgia,'Times New Roman',serif;background:#faf7f2;color:#222;line-height:1.7;margin:0}
+.w{max-width:720px;margin:0 auto;padding:0 22px}
+a{color:#9a3f1c}
+h1,h2,h3{font-weight:600;line-height:1.25}
+nav{padding:22px 0;font-family:system-ui,Arial,sans-serif;font-size:15px;display:flex;gap:20px;border-bottom:1px solid #e4ddd0}
+nav b{margin-right:auto}
+nav a{color:#444;text-decoration:none}
+h1{font-size:2.1rem;margin:46px 0 8px}
+h2{font-size:1.35rem;margin:44px 0 10px}
+p{margin:0 0 14px}
+.muted{color:#6b645a}
+ul{padding-left:20px}li{margin-bottom:6px}
+.note{background:#f0e9db;padding:12px 16px;font-size:.95rem;border-left:3px solid #b5542d}
+table{border-collapse:collapse;width:100%;font-family:system-ui,Arial,sans-serif;font-size:14px}
+td,th{padding:7px 10px;border-bottom:1px solid #e4ddd0;text-align:left}
+svg{width:100%;height:auto;margin:10px 0 4px}
+footer{margin:60px 0 40px;padding-top:18px;border-top:1px solid #e4ddd0;font-size:.9rem;color:#6b645a}
+@media(max-width:520px){nav{flex-wrap:wrap;gap:10px}h1{font-size:1.7rem}}
+</style></head><body><div class="w"><nav><b>Ahmed Thabet</b><a href="../">Home</a><a href="../#contact">Contact</a></nav>
+<h1>Internet use in Egypt compared with four countries</h1>
+<p class="muted">Python project with real World Bank data</p>
+<h2>The question</h2>
+<p>Egypt started the century with almost nobody online. How fast did it catch up, and where does it stand today next to Morocco, Turkiye, Saudi Arabia and Jordan?</p>
+<h2>The data</h2>
+<p>One World Bank indicator: individuals using the Internet, as % of the population. Five countries, 2000 to 2023, 120 values, none missing. <a href="internet_use.csv">Download the CSV</a>. <a href="analysis.py">analysis.py</a> downloads the same data again and prints the summary numbers.</p>
+<h2>What I found</h2>
+<ul>
+<li>Egypt went from <b>0.6%</b> in 2000 to <b>74.0%</b> in 2023. Every country grew, but Egypt started lowest.</li>
+<li>In 2023 Egypt is still the <b>lowest of the five</b>: Turkiye 86.0%, Morocco 91.0%, Jordan 92.5%, Saudi Arabia 100%. The gap to Saudi Arabia is 26 points.</li>
+<li>Egypt's biggest jump was <b>2020</b>: from 57.3% to 71.9% (plus 14.6 points, and 10.4 the year before). Jordan also had its best year in 2020.</li>
+<li>After 2020 Egypt almost stopped growing: 71.9% in 2020, 72.1% in 2021, 72.2% in 2022, 74.0% in 2023. The other countries kept rising.</li>
+<li>In 2010 Egypt (21.6%) was 30 points behind Morocco (52.0%). By 2023 the gap was 17 points, so Egypt gained on Morocco but did not catch up.</li>
+</ul>
+<h2>Chart</h2><svg viewBox="0 0 640 300" role="img" aria-label="Internet use by country, 2000 to 2023"><line x1="40" x2="630" y1="272.0" y2="272.0" stroke="#e4ddd0"/><text x="34" y="276.0" font-size="11" text-anchor="end" fill="#666">0</text><line x1="40" x2="630" y1="220.4" y2="220.4" stroke="#e4ddd0"/><text x="34" y="224.4" font-size="11" text-anchor="end" fill="#666">20</text><line x1="40" x2="630" y1="168.8" y2="168.8" stroke="#e4ddd0"/><text x="34" y="172.8" font-size="11" text-anchor="end" fill="#666">40</text><line x1="40" x2="630" y1="117.2" y2="117.2" stroke="#e4ddd0"/><text x="34" y="121.2" font-size="11" text-anchor="end" fill="#666">60</text><line x1="40" x2="630" y1="65.6" y2="65.6" stroke="#e4ddd0"/><text x="34" y="69.6" font-size="11" text-anchor="end" fill="#666">80</text><line x1="40" x2="630" y1="14.0" y2="14.0" stroke="#e4ddd0"/><text x="34" y="18.0" font-size="11" text-anchor="end" fill="#666">100</text><text x="40.0" y="292" font-size="11" text-anchor="middle" fill="#555">2000</text><text x="142.6" y="292" font-size="11" text-anchor="middle" fill="#555">2004</text><text x="245.2" y="292" font-size="11" text-anchor="middle" fill="#555">2008</text><text x="347.8" y="292" font-size="11" text-anchor="middle" fill="#555">2012</text><text x="450.4" y="292" font-size="11" text-anchor="middle" fill="#555">2016</text><text x="553.0" y="292" font-size="11" text-anchor="middle" fill="#555">2020</text><polyline fill="none" stroke="#b5542d" stroke-width="3.2" points="40.0,270.5 65.7,269.9 91.3,265.0 117.0,261.7 142.6,241.3 168.3,239.0 193.9,236.7 219.6,230.7 245.2,225.6 270.9,220.4 296.5,216.3 322.2,206.0 347.8,203.9 373.5,196.1 399.1,184.5 424.8,174.5 450.4,165.7 476.1,155.9 501.7,151.0 527.4,124.2 553.0,86.5 578.7,86.0 604.3,85.7 630.0,81.1"/><polyline fill="none" stroke="#33557a" stroke-width="1.8" points="40.0,270.2 65.7,268.4 91.3,265.8 117.0,263.2 142.6,242.1 168.3,233.0 193.9,220.9 219.6,216.5 245.2,186.6 270.9,165.4 296.5,137.8 322.2,153.1 347.8,129.1 373.5,127.5 399.1,125.5 424.8,124.7 450.4,121.6 476.1,112.6 501.7,104.8 527.4,55.0 553.0,55.0 578.7,44.7 604.3,40.1 630.0,37.2"/><polyline fill="none" stroke="#2f6b4f" stroke-width="1.8" points="40.0,262.2 65.7,258.6 91.3,242.6 117.0,240.3 142.6,234.3 168.3,232.0 193.9,225.0 219.6,198.2 245.2,183.2 270.9,178.1 296.5,169.3 322.2,160.8 347.8,155.6 373.5,152.8 399.1,140.4 424.8,133.5 450.4,121.6 476.1,105.1 501.7,88.8 527.4,81.1 553.0,71.5 578.7,62.0 604.3,56.8 630.0,50.1"/><polyline fill="none" stroke="#8a6d1d" stroke-width="1.8" points="40.0,266.3 65.7,259.9 91.3,255.5 117.0,251.4 142.6,245.7 168.3,239.2 193.9,221.7 219.6,194.6 245.2,179.1 270.9,174.0 296.5,166.2 322.2,149.4 347.8,132.7 373.5,115.9 399.1,105.1 424.8,92.4 450.4,78.8 476.1,29.0 501.7,31.3 527.4,25.1 553.0,19.4 578.7,14.0 604.3,14.0 630.0,14.0"/><polyline fill="none" stroke="#7a4a8a" stroke-width="1.8" points="40.0,265.3 65.7,259.9 91.3,256.5 117.0,250.1 142.6,241.8 168.3,238.7 193.9,236.1 219.6,220.4 245.2,212.7 270.9,204.9 296.5,201.8 322.2,182.0 347.8,176.5 373.5,165.2 399.1,152.8 424.8,132.2 450.4,127.0 476.1,105.6 501.7,103.8 527.4,91.1 553.0,69.7 578.7,50.1 604.3,38.5 630.0,33.3"/></svg>
+<p><span style="color:#b5542d;font-family:system-ui,Arial,sans-serif;font-size:14px;margin-right:12px"><b>&#9632;</b> Egypt</span> <span style="color:#33557a;font-family:system-ui,Arial,sans-serif;font-size:14px;margin-right:12px"><b>&#9632;</b> Morocco</span> <span style="color:#2f6b4f;font-family:system-ui,Arial,sans-serif;font-size:14px;margin-right:12px"><b>&#9632;</b> Turkiye</span> <span style="color:#8a6d1d;font-family:system-ui,Arial,sans-serif;font-size:14px;margin-right:12px"><b>&#9632;</b> Saudi Arabia</span> <span style="color:#7a4a8a;font-family:system-ui,Arial,sans-serif;font-size:14px;margin-right:12px"><b>&#9632;</b> Jordan</span></p>
+<p class="muted">Share of the population using the Internet, %. Thick line is Egypt.</p>
+<h2>Numbers</h2>
+<table><tr><th>Country</th><th>2000</th><th>2010</th><th>2023</th></tr><tr><td>Egypt</td><td>0.6</td><td>21.6</td><td>74.0</td></tr><tr><td>Morocco</td><td>0.7</td><td>52</td><td>91</td></tr><tr><td>Turkiye</td><td>3.8</td><td>39.8</td><td>86.0</td></tr><tr><td>Saudi Arabia</td><td>2.2</td><td>41</td><td>100</td></tr><tr><td>Jordan</td><td>2.6</td><td>27.2</td><td>92.5</td></tr></table>
+<h2>Limits</h2>
+<p>This is one indicator and it is an estimate. It says whether people use the Internet, not how fast or how often. I do not explain the reasons for the jump in 2020 or the flat years after it. Saudi Arabia is at 100% from 2021, so there is no room left to compare growth there. Next step: add mobile subscriptions and prices, which could explain part of the gap.</p>
+<h2>Tools</h2>
+<p>Python (standard library only) and SVG charts. Source: World Bank, World Development Indicators (indicator IT.NET.USER.ZS), <a href="https://data.worldbank.org/indicator/IT.NET.USER.ZS">data.worldbank.org</a>.</p>
+<footer>Ahmed Thabet, Rashid, Egypt</footer></div><script data-goatcounter="https://ahmedthabet.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
