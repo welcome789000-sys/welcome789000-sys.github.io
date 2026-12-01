@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Egypt and four countries in SQL | Ahmed Thabet</title><meta name="description" content="SQL project on World Bank data: income, life expectancy and population, five queries with results."><style>body{font-family:Georgia,'Times New Roman',serif;background:#faf7f2;color:#222;line-height:1.7;margin:0}
+.w{max-width:720px;margin:0 auto;padding:0 22px}
+a{color:#9a3f1c}
+h1,h2,h3{font-weight:600;line-height:1.25}
+nav{padding:22px 0;font-family:system-ui,Arial,sans-serif;font-size:15px;display:flex;gap:20px;border-bottom:1px solid #e4ddd0}
+nav b{margin-right:auto}
+nav a{color:#444;text-decoration:none}
+h1{font-size:2.1rem;margin:46px 0 8px}
+h2{font-size:1.35rem;margin:44px 0 10px}
+p{margin:0 0 14px}
+.muted{color:#6b645a}
+ul{padding-left:20px}li{margin-bottom:6px}
+.note{background:#f0e9db;padding:12px 16px;font-size:.95rem;border-left:3px solid #b5542d}
+table{border-collapse:collapse;width:100%;font-family:system-ui,Arial,sans-serif;font-size:14px}
+td,th{padding:7px 10px;border-bottom:1px solid #e4ddd0;text-align:left}
+svg{width:100%;height:auto;margin:10px 0 4px}
+footer{margin:60px 0 40px;padding-top:18px;border-top:1px solid #e4ddd0;font-size:.9rem;color:#6b645a}
+@media(max-width:520px){nav{flex-wrap:wrap;gap:10px}h1{font-size:1.7rem}}
+pre{background:#f0e9db;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.5;border-radius:2px}</style></head><body><div class="w"><nav><b>Ahmed Thabet</b><a href="../">Home</a><a href="../#contact">Contact</a></nav><h1>Egypt and four countries in SQL</h1>
+<p class="muted">SQL project (SQLite) with real World Bank data</p>
+<h2>The question</h2>
+<p>Using only SQL, how does Egypt compare with Morocco, Turkiye, Saudi Arabia and Jordan on income, life expectancy and population?</p>
+<h2>The data</h2>
+<p>The same 115-row World Bank table as the Excel project, loaded into one SQLite table called <code>indicators</code> with the columns country, year, gdp_per_capita_usd, life_expectancy_years and population. Files: <a href="countries.csv">countries.csv</a>, <a href="queries.sql">queries.sql</a> (the five queries) and <a href="run_sql.py">run_sql.py</a> (loads the CSV and runs the queries, the results below are its real output).</p>
+<h2>The five queries</h2>
+<p>They use ORDER BY, GROUP BY with AVG, a self join, a window function (LAG) and SUM OVER.</p>
+<h3>1. Richest to poorest in 2022 (GDP per capita)</h3><pre>SELECT country, gdp_per_capita_usd FROM indicators WHERE year = 2022 ORDER BY gdp_per_capita_usd DESC;</pre><p><b>Result:</b></p><pre>country | gdp_per_capita_usd
+Saudi Arabia | 38510.0
+Turkiye | 10898.0
+Jordan | 4754.0
+Egypt | 4233.0
+Morocco | 3463.0</pre><p>Saudi Arabia is far ahead. Egypt is 4th, ahead of Morocco only.</p><h3>2. Average life expectancy per country, 2000 to 2022</h3><pre>SELECT country, ROUND(AVG(life_expectancy_years), 1) AS avg_life_exp FROM indicators GROUP BY country ORDER BY avg_life_exp DESC;</pre><p><b>Result:</b></p><pre>country | avg_life_exp
+Saudi Arabia | 75.9
+Turkiye | 75.1
+Jordan | 74.2
+Morocco | 71.0
+Egypt | 69.2</pre><p>Egypt has the lowest average of the five over the 23 years.</p><h3>3. GDP per capita growth, 2000 to 2022, using a self join</h3><pre>SELECT a.country, a.gdp_per_capita_usd AS gdp_2000, b.gdp_per_capita_usd AS gdp_2022,
+       ROUND((b.gdp_per_capita_usd - a.gdp_per_capita_usd) * 100.0 / a.gdp_per_capita_usd) AS growth_pct
+FROM indicators a JOIN indicators b ON a.country = b.country AND a.year = 2000 AND b.year = 2022
+ORDER BY growth_pct DESC;</pre><p><b>Result:</b></p><pre>country | gdp_2000 | gdp_2022 | growth_pct
+Saudi Arabia | 11715.0 | 38510.0 | 229.0
+Egypt | 1366.0 | 4233.0 | 210.0
+Jordan | 1571.0 | 4754.0 | 203.0
+Turkiye | 4199.0 | 10898.0 | 160.0
+Morocco | 1499.0 | 3463.0 | 131.0</pre><p>Egypt had the second biggest growth in dollars, but it started from a low number.</p><h3>4. Egypt: the three lowest year-to-year changes in life expectancy, using LAG</h3><pre>SELECT year, life_expectancy_years, change_vs_prev_year FROM (
+  SELECT year, life_expectancy_years, ROUND(life_expectancy_years - LAG(life_expectancy_years) OVER (ORDER BY year), 1) AS change_vs_prev_year
+  FROM indicators WHERE country = &#x27;Egypt&#x27;
+) WHERE change_vs_prev_year IS NOT NULL ORDER BY change_vs_prev_year ASC LIMIT 3;</pre><p><b>Result:</b></p><pre>year | life_expectancy_years | change_vs_prev_year
+2020 | 69.8 | -1.4
+2021 | 69.0 | -0.8
+2006 | 68.5 | 0.1</pre><p>Only two years had a drop: 2020 and 2021. The data does not say why.</p><h3>5. Share of the five countries&#x27; population living in Egypt, 2022</h3><pre>SELECT country, population, ROUND(population * 100.0 / SUM(population) OVER (), 1) AS share_pct FROM indicators WHERE year = 2022 ORDER BY population DESC;</pre><p><b>Result:</b></p><pre>country | population | share_pct
+Egypt | 112618250 | 40.5
+Turkiye | 84979913 | 30.5
+Morocco | 37329064 | 13.4
+Saudi Arabia | 32175224 | 11.6
+Jordan | 11256263 | 4.0</pre><p>Egypt is 40.5% of the five countries' population.</p>
+<h2>Limits</h2>
+<p>Five countries and 23 years is a small table, so the queries are simple. SQL gives the numbers, not the reasons. GDP per capita is in current US dollars. I am still learning SQL, so I kept the queries short and checked the 2000 and 2022 numbers against the Excel workbook.</p>
+<h2>Tools</h2>
+<p>SQLite through Python's built-in sqlite3 module. Source: World Bank, World Development Indicators, <a href="https://data.worldbank.org">data.worldbank.org</a>.</p><footer>Ahmed Thabet, Rashid, Egypt</footer></div><script data-goatcounter="https://ahmedthabet.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
