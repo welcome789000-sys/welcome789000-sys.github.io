@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real retail data: cleaning, decisions and a dashboard | Ahmed Thabet</title>
+<meta name="description" content="Cleaning the real UCI Online Retail dataset (541,909 transactions): counted rules, what I fixed versus excluded, and an interactive dashboard.">
+<style>body{font-family:Georgia,'Times New Roman',serif;background:#faf7f2;color:#222;line-height:1.7;margin:0}
+.w{max-width:720px;margin:0 auto;padding:0 22px}
+a{color:#9a3f1c}
+h1,h2,h3{font-weight:600;line-height:1.25}
+nav{padding:22px 0;font-family:system-ui,Arial,sans-serif;font-size:15px;display:flex;gap:20px;border-bottom:1px solid #e4ddd0}
+nav b{margin-right:auto}
+nav a{color:#444;text-decoration:none}
+h1{font-size:2.1rem;margin:46px 0 8px}
+h2{font-size:1.35rem;margin:44px 0 10px}
+p{margin:0 0 14px}
+.muted{color:#6b645a}
+ul{padding-left:20px}li{margin-bottom:6px}
+.note{background:#f0e9db;padding:12px 16px;font-size:.95rem;border-left:3px solid #b5542d}
+table{border-collapse:collapse;width:100%;font-family:system-ui,Arial,sans-serif;font-size:14px}
+td,th{padding:7px 10px;border-bottom:1px solid #e4ddd0;text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+footer{margin:60px 0 40px;padding-top:18px;border-top:1px solid #e4ddd0;font-size:.9rem;color:#6b645a}
+.scroll{overflow-x:auto}img.shot{width:100%;border:1px solid #e4ddd0;margin:8px 0}code{background:#f0e9db;padding:1px 4px}
+@media(max-width:520px){nav{flex-wrap:wrap;gap:10px}h1{font-size:1.7rem}}</style></head><body><div class="w">
+<nav><b>Ahmed Thabet</b><a href="../">Home</a><a href="../#contact">Contact</a></nav>
+<h1>Real retail data: what I fix, what I exclude, and what I show the owner</h1>
+<p class="muted">Python (pandas) + JavaScript dashboard, practice project on a public dataset</p>
+<div class="note"><b>The data is real, not mine.</b> UCI Machine Learning Repository, "Online Retail": every transaction from 1 Dec 2010 to 9 Dec 2011 of a UK-based online shop that sells all-occasion gift-ware (the dataset description says many of its customers are wholesalers). 541,909 rows, in pounds. Donated by Daqing Chen, license <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://archive.ics.uci.edu/dataset/352/online+retail">Source page</a>, DOI <a href="https://doi.org/10.24432/C5BW33">10.24432/C5BW33</a>. I did not collect it and I know nothing about the shop beyond the file. The raw Excel file is not copied here (23 MB): download it from the source page and run my script.</div>
+<h2>The question</h2>
+<p>An owner asks: how much did we sell, where, and what do returns cost us? A raw sum of quantity times price gives £9,747,748. That number looks fine and is wrong in an interesting way: it mixes sales, credit notes, postage, fees and bad-debt entries, and several errors cancel each other out. So the work is deciding, row by row, what counts.</p>
+<h2>Interactive dashboard</h2>
+<p><a href="dashboard/">Open the dashboard</a>. Filter by month range and country; click a bar to filter. It has KPIs, sales by month and country, return rates, a top 10 products table, a pivot-style month by country table and a weekday by hour heatmap. I built it in plain JavaScript, so there is no Power BI or Tableau here. The pivot-style tables are made with pandas <code>pivot_table</code> and saved as CSV, they are not Excel PivotTables.</p>
+<a href="dashboard/"><img class="shot" src="shots/1-dashboard.svg" alt="Preview of the dashboard: gross sales by month, by country and return rates" loading="lazy"></a>
+<h2>Step 1: what I did to the file, with counts</h2>
+<p>Every rule is in <code>clean.py</code> and every number below comes from its output, <code>cleaning_log.json</code>. Rows that I remove are saved in <code>out/removed_*.csv</code> with their original Excel row number, so nothing disappears silently. Value is quantity times unit price in pounds.</p>
+<div class="scroll"><table><tr><th>Step</th><th>Rule</th><th class="n">Rows</th><th class="n">Value</th><th>What I did</th></tr><tr><td>0 raw</td><td>rows in the file as downloaded</td><td class='n'>541,909</td><td class='n'>£9,747,748</td><td>starting point</td></tr><tr><td>1 duplicates</td><td>every column identical to an earlier row</td><td class='n'>5,268</td><td class='n'>£21,741</td><td>dropped (kept the first copy)</td></tr><tr><td>2 adjustments</td><td>invoice number starts with A (accounting &#x27;Adjust bad debt&#x27;)</td><td class='n'>3</td><td class='n'>-£11,062</td><td>excluded, not a sale</td></tr><tr><td>3 non-merchandise</td><td>stock code is postage, manual entry, fees, discount line, samples or gift voucher (list in clean.py)</td><td class='n'>2,941</td><td class='n'>-£34,249</td><td>excluded from product sales</td></tr><tr><td>4 cancellations</td><td>invoice number starts with C (credit note)</td><td class='n'>8,668</td><td class='n'>-£475,901</td><td>moved to the returns table, kept for return analysis</td></tr><tr><td>5 zero or negative</td><td>sale invoice but quantity &lt;= 0 or unit price &lt;= 0 (stock write-offs, free items, no customer)</td><td class='n'>2,492</td><td class='n'>£0</td><td>excluded</td></tr><tr><td>6 sold and cancelled same day</td><td>same customer, product and quantity cancelled within 24 hours of the sale (includes the 74,215 and 80,995 unit lines)</td><td class='n'>637</td><td class='n'>£330,309</td><td>both the sale and its cancellation excluded</td></tr><tr><td>7 missing CustomerID (sales)</td><td>CustomerID blank on a sale line</td><td class='n'>131,387</td><td class='n'>£1,509,992</td><td>KEPT in revenue, excluded from customer-level numbers</td></tr><tr><td>8 descriptions</td><td>stock code with several spellings of the description</td><td class='n'>7,042</td><td class='n'></td><td>set to the most common description for that code</td></tr><tr><td>9 clean sales</td><td>lines used for analysis</td><td class='n'>521,900</td><td class='n'>£9,916,910</td><td>final</td></tr><tr><td>9 returns kept</td><td>cancellation lines used for return analysis</td><td class='n'>8,031</td><td class='n'>-£183,370</td><td>final</td></tr></table></div>
+<p class="muted" style="margin-top:10px">The rows add up: 541,909 raw rows minus steps 1 to 6 (which remove rows or move cancellations to the returns table) leaves 521,900 sale lines.</p>
+<h2>Step 2: the decisions, and the owner's question</h2>
+<p>An interviewer could ask: <i>"With a real sales file that has conflicts and late returns, how do you decide what to fix and what to exclude before you show the owner a number?"</i> This is my answer, using this file as the example.</p>
+<ul>
+<li><b>Fix it only when the file itself tells me the right value.</b> One stock code had several spellings of its description, so I used the most common one (the log counts the lines changed). I did not invent missing values: a blank customer ID stays blank.</li>
+<li><b>Exclude it when it is not a sale.</b> Postage, manual entries, bank charges, an Amazon fee line, bad-debt adjustments and zero-price lines are real rows in the shop's books, but not product sales. The non-merchandise rows are 2,941 lines with a net value of -£34,249, and I kept them in a file so the owner can see them.</li>
+<li><b>Keep it but show it separately when it is real and different.</b> Returns are real money going back. I do not subtract them silently, I show gross sales £9,916,910, returns £183,370 (1.8% of gross) and net £9,733,541.</li>
+<li><b>Keep it in the total and leave it out of the detail.</b> 25.2% of sale lines (131,387 lines, 15.2% of sales value) have no customer ID. The sale happened, so it stays in revenue. But I can't say which customer it was, so customer numbers use only the 4,333 known customers.</li>
+<li><b>Exclude pairs that cancel out, and say how big they are.</b> A sale and its cancellation for the same customer, product and quantity within 24 hours are removed together. That is £330,309 of sale value (3.3% of gross), including two lines of 74,215 and 80,995 units that would have made a huge false peak in January and December.</li>
+<li><b>Show the owner what each decision moves, not only the final number.</b> Duplicates moved the raw total by £21,741, the sold-and-cancelled pairs by £330,309, and the missing customer IDs by nothing in the total but 15% of the value in the customer view.</li>
+</ul>
+<p><b>Conflicts.</b> This file has no branches, so I can't show a branch conflict. The conflicts it does have, and what I did: 650 stock codes with more than one description (fixed, most common wins); 43 invoices whose lines have different timestamps (kept, each line counted in its own month, a tiny effect); 8 customers recorded in two countries (kept, country is taken from each line); no invoice has two customers or two countries.</p>
+<p><b>Late returns.</b> The file has no link from a credit note to the original invoice. So I matched each return to the latest earlier sale of the same product to the same customer. That works for 6,836 of the 8,031 return lines. Median time to return: 11 days; 22.8% came more than 30 days after the sale and 8.0% more than 90 days after. This is approximate, and I book each return in the month of the credit note, not the month of the sale, which makes the monthly return rate rough.</p>
+<p>What I would ask the owner before sending a final number: are the manual (M) entries real sales or corrections, are the duplicate rows double scans or real repeated orders, and what is the cutoff for a late return. I treated duplicates as double entries. If they were real, I would put back about £21,741 (the net value of the duplicate rows).</p>
+<h2>Step 3: what the clean data says</h2>
+<ul>
+<li><b>The business is seasonal.</b> September to November 2011 made 37.6% of the 12 months from Dec 2010 to Nov 2011. November 2011 was the best month, £1,442,317 against £1,090,993 in October and £507,590 in February.</li>
+<li><b>It is a UK business.</b> 84.7% of gross sales are in the United Kingdom. The Netherlands, Ireland (EIRE), Germany and France are the next biggest, each about 2% to 3%.</li>
+<li><b>Money sits in a few customers.</b> Among the 4,333 known customers, the top 10% bring 60% of their sales, and 65% of customers ordered on 2 or more invoices.</li>
+<li><b>Returns are small but lumpy.</b> 1.8% of gross sales over the whole period; April 2011 is the high point at about 6% of that month's sales.</li>
+<li><b>Top product:</b> Regency cakestand 3 tier, £172,822, ahead of the white hanging heart T-light holder, £103,152.</li>
+<li><b>Thursday is the best weekday, and there are no Saturday sales in the file.</b> I do not know why: the shop may be closed or the file may omit them.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>I do not know the shop. Rules like "postage is not a product" are my choice and I list them so you can disagree.</li>
+<li>December 2011 is only 9 days, so it is marked with a star and should not be compared with the full months.</li>
+<li>There are no costs in the file, so I can show sales but not profit or margin.</li>
+<li>I did not test whether differences between months or countries are statistically significant.</li>
+<li>The return matching is a guess based on customer and product, as explained above.</li>
+</ul>
+<h2>Files</h2>
+<ul>
+<li><a href="clean.py">clean.py</a>: cleans the Excel file and writes everything below. Download "Online Retail.xlsx" from the source page into the same folder, then run <code>python clean.py</code> (needs pandas and openpyxl).</li>
+<li><a href="out/cleaning_log.json">cleaning_log.json</a>: all counts and the headline numbers above.</li>
+<li>Rows I removed, with their original Excel row number: <a href="out/removed_duplicates.csv">duplicates</a>, <a href="out/removed_adjustments.csv">adjustments</a>, <a href="out/removed_non_merchandise.csv">non-merchandise</a>, <a href="out/removed_zero_or_negative.csv">zero or negative</a>, <a href="out/removed_sold_and_cancelled.csv">sold and cancelled</a>.</li>
+<li>Pivot-style tables: <a href="out/pivot_month_by_country.csv">month by country</a>, <a href="out/pivot_weekday_by_hour.csv">weekday by hour</a>, <a href="out/top50_products.csv">top 50 products</a>.</li>
+<li><a href="out/dashboard_data_main.json">dashboard_data_main.json</a> and two product files in <code>out/</code> (aggregated numbers behind the dashboard, no customer IDs) and the <a href="dashboard/">dashboard</a> itself (one HTML file).</li>
+</ul>
+<footer>Data: Chen, D. (2015). Online Retail [dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33, CC BY 4.0. Analysis and code by Ahmed Thabet. Rashid, Egypt</footer></div></body></html>
