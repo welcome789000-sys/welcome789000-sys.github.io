@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online retail dashboard (real UCI data) | Ahmed Thabet</title>
+<meta name="description" content="Interactive dashboard on the real UCI Online Retail dataset (541,909 rows, UK online gift shop, 2010-2011), after cleaning. Filter by month and country.">
+<style>
+body{font-family:system-ui,Arial,sans-serif;background:#faf7f2;color:#222;margin:0;line-height:1.5}
+.w{max-width:980px;margin:0 auto;padding:0 20px 40px}
+a{color:#9a3f1c}
+nav{padding:20px 0;font-size:15px;display:flex;gap:20px;border-bottom:1px solid #e4ddd0}nav b{margin-right:auto}nav a{color:#444;text-decoration:none}
+h1{font-family:Georgia,serif;font-size:1.8rem;margin:28px 0 6px}
+h2{font-size:1rem;margin:0 0 8px;font-weight:600}
+.note{background:#f0e9db;padding:10px 14px;font-size:.9rem;border-left:3px solid #b5542d;margin:10px 0 18px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px}
+.filters label{font-size:12px;color:#6b645a;display:flex;flex-direction:column;gap:3px}
+select,button{font:inherit;font-size:14px;padding:6px 8px;border:1px solid #cfc6b4;background:#fff;border-radius:3px}
+button{cursor:pointer;background:#9a3f1c;color:#fff;border-color:#9a3f1c}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid #e4ddd0;padding:10px 12px}.kpi span{font-size:12px;color:#6b645a;display:block}.kpi b{font-size:1.3rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fff;border:1px solid #e4ddd0;padding:12px 14px;min-width:0}.card.full{grid-column:1/3}
+svg{width:100%;height:auto;display:block}
+.bar{cursor:pointer}.bar:hover{opacity:.75}
+text{font-size:11px;fill:#444}
+#tip{position:fixed;pointer-events:none;background:#222;color:#fff;font-size:12px;padding:6px 9px;border-radius:3px;display:none;z-index:9;line-height:1.4;max-width:240px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:5px 8px;border-bottom:1px solid #eee5d6;text-align:left}th{color:#6b645a;font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}.muted{color:#6b645a;font-size:12px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.card.full{grid-column:1}}
+</style></head><body><div class="w">
+<nav><b>Ahmed Thabet</b><a href="../">Project</a><a href="../../">Home</a></nav>
+<h1>UK online gift shop: sales, returns and countries</h1>
+<div class="note"><b>Real data.</b> UCI Machine Learning Repository, "Online Retail" (Daqing Chen, 2015), CC BY 4.0, <a href="https://archive.ics.uci.edu/dataset/352/online+retail">source</a>. Transactions from 1 Dec 2010 to 9 Dec 2011, in pounds. This page shows the cleaned data (see the <a href="../">project page</a> for every rule and count). <b>December 2011 is only 9 days.</b> I built this dashboard with plain JavaScript, not Power BI or Tableau.</div>
+<div class="filters">
+<label>From<select id="f_from"></select></label><label>To<select id="f_to"></select></label>
+<label>Country<select id="f_c"></select></label><button id="reset">Reset</button>
+</div>
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+<div class="card full"><h2>Gross sales by month (£)</h2><svg id="c_month" viewBox="0 0 900 250"></svg><div class="muted">Hover for numbers. Click a bar to filter to that month.</div></div>
+<div class="card"><h2>Gross sales by country (£)</h2><svg id="c_country" viewBox="0 0 440 300"></svg><div class="muted">Click a bar to filter by country. Countries outside the top 8 are grouped.</div></div>
+<div class="card"><h2>Returns as % of gross sales, by month</h2><svg id="c_ret" viewBox="0 0 440 300"></svg><div class="muted">Credit notes in the month divided by sales in the month. A return can belong to an earlier month, so read this as a rough rate.</div></div>
+<div class="card full"><h2>Top 10 products by sales</h2><div class="scroll"><table id="t_prod"></table></div><div class="muted">Ranked among the 400 best-selling products overall, which is where all of the top 10 come from in practice.</div></div>
+<div class="card full"><h2>Pivot-style table: month by country (£ gross sales)</h2><div class="scroll"><table id="t_pivot"></table></div><div class="muted">Built with the same filters. Darker cells are bigger numbers. This is a table my code builds, not an Excel PivotTable.</div></div>
+<div class="card full"><h2>When do customers buy? Sales by weekday and hour (all data)</h2><svg id="c_heat" viewBox="0 0 900 230"></svg><div class="muted">No sales are recorded on Saturdays in this file. Not filtered.</div></div>
+</div><div id="tip"></div>
+<script>
+(async()=>{const J=u=>fetch(u).then(r=>r.json());const [D,p1,p2]=await Promise.all([J('../out/dashboard_data_main.json'),J('../out/dashboard_data_products_1.json'),J('../out/dashboard_data_products_2.json')]);D.prod=p1.concat(p2);
+const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString('en-GB'), gbp=n=>'£'+fmt(n);
+const ML=m=>{const [y,mo]=m.split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mo-1]+" '"+y.slice(2)+(m==='2011-12'?'*':'')};
+const st={from:0,to:D.months.length-1,c:-1};
+const tip=$('tip');
+function showTip(e,h){tip.innerHTML=h;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-250)+'px';tip.style.top=(e.clientY+12)+'px'}
+function hideTip(){tip.style.display='none'}
+D.months.forEach((m,i)=>{['f_from','f_to'].forEach(id=>{const o=document.createElement('option');o.value=i;o.textContent=ML(m).replace('*','');$(id).appendChild(o)})});
+{const o=document.createElement('option');o.value=-1;o.textContent='All countries';$('f_c').appendChild(o);D.countries.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c;$('f_c').appendChild(o)})}
+$('f_to').value=st.to;
+$('f_from').onchange=e=>{st.from=+e.target.value;if(st.to<st.from)st.to=st.from;draw()};
+$('f_to').onchange=e=>{st.to=+e.target.value;if(st.from>st.to)st.from=st.to;draw()};
+$('f_c').onchange=e=>{st.c=+e.target.value;draw()};
+$('reset').onclick=()=>{st.from=0;st.to=D.months.length-1;st.c=-1;draw()};
+const inM=m=>m>=st.from&&m<=st.to, inC=c=>st.c<0||c===st.c;
+function bars(svg,items,o){ // items: {label,val,key,tip,hi,dim}
+ const W=o.w,H=o.h,pl=o.pl||52,pb=o.pb||26,pt=8,max=Math.max(1,...items.map(i=>i.val));let s='';
+ for(let k=0;k<=4;k++){const y=pt+(H-pt-pb)*(1-k/4);s+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="#eee5d6"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${o.axis(max*k/4)}</text>`}
+ const bw=(W-pl)/items.length;
+ items.forEach((it,i)=>{const h=(H-pt-pb)*it.val/max,x=pl+i*bw+bw*.15,y=H-pb-h;
+  s+=`<rect class="bar" data-i="${i}" x="${x}" y="${y}" width="${bw*.7}" height="${Math.max(h,0)}" fill="${it.dim?'#d9cdb8':'#9a3f1c'}"/><text x="${x+bw*.35}" y="${H-pb+14}" text-anchor="middle">${it.label}</text>`});
+ svg.innerHTML=s;
+ svg.querySelectorAll('.bar').forEach(r=>{const it=items[+r.dataset.i];r.onmousemove=e=>showTip(e,it.tip);r.onmouseleave=hideTip;r.onclick=()=>{hideTip();o.click(it)}})}
+function draw(){
+ $('f_from').value=st.from;$('f_to').value=st.to;$('f_c').value=st.c;
+ const mc=D.mc.filter(r=>inM(r[0])&&inC(r[1])),rt=D.ret.filter(r=>inM(r[0])&&inC(r[1]));
+ const rev=mc.reduce((a,r)=>a+r[2],0),inv=mc.reduce((a,r)=>a+r[3],0),units=mc.reduce((a,r)=>a+r[4],0),rr=rt.reduce((a,r)=>a+r[2],0);
+ $('kpis').innerHTML=[['Gross sales',gbp(rev)],['Returns',gbp(rr)+' ('+(rev?(100*rr/rev).toFixed(1):0)+'%)'],['Net sales',gbp(rev-rr)],['Invoices',fmt(inv)],['Average invoice',gbp(inv?rev/inv:0)]].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('');
+ // month chart: country filter applies, date filter dims
+ const mv=D.months.map((m,i)=>D.mc.filter(r=>r[0]===i&&inC(r[1])).reduce((a,r)=>a+r[2],0));
+ bars($('c_month'),D.months.map((m,i)=>({label:ML(m),val:mv[i],dim:!inM(i),tip:`<b>${ML(m).replace('*','')}</b><br>${gbp(mv[i])}${m==='2011-12'?'<br>only 9 days of data':''}`,key:i})),{w:900,h:250,axis:v=>'£'+Math.round(v/1000)+'k',click:it=>{st.from=st.to=it.key;draw()}});
+ // country chart
+ const cv=D.countries.map((c,i)=>D.mc.filter(r=>inM(r[0])&&r[1]===i).reduce((a,r)=>a+r[2],0));
+ const ord=D.countries.map((c,i)=>i).sort((a,b)=>cv[b]-cv[a]);
+ bars($('c_country'),ord.map(i=>({label:D.countries[i].replace('United Kingdom','UK').replace('Other countries','Other').replace('Netherlands','NL').replace('Switzerland','CH').replace('Germany','DE').replace('France','FR').replace('Australia','AU'),val:cv[i],dim:st.c>=0&&st.c!==i,key:i,tip:`<b>${D.countries[i]}</b><br>${gbp(cv[i])} (${(100*cv[i]/Math.max(1,cv.reduce((a,b)=>a+b,0))).toFixed(1)}%)`})),{w:440,h:300,axis:v=>v>=1e6?'£'+(v/1e6).toFixed(1)+'m':'£'+Math.round(v/1000)+'k',click:it=>{st.c=st.c===it.key?-1:it.key;draw()}});
+ // returns rate chart
+ const rv=D.months.map((m,i)=>{const s=D.mc.filter(r=>r[0]===i&&inC(r[1])).reduce((a,r)=>a+r[2],0),q=D.ret.filter(r=>r[0]===i&&inC(r[1])).reduce((a,r)=>a+r[2],0);return s?100*q/s:0});
+ bars($('c_ret'),D.months.map((m,i)=>({label:ML(m).slice(0,3)+(m==='2011-12'?'*':''),val:rv[i],dim:!inM(i),key:i,tip:`<b>${ML(m).replace('*','')}</b><br>${rv[i].toFixed(1)}% of gross sales`})),{w:440,h:300,axis:v=>v.toFixed(1)+'%',click:it=>{st.from=st.to=it.key;draw()}});
+ // products
+ const pm={};D.prod.filter(r=>inM(r[0])&&inC(r[1])).forEach(r=>{const p=pm[r[2]]||(pm[r[2]]=[0,0]);p[0]+=r[3];p[1]+=r[4]});
+ const top=Object.entries(pm).sort((a,b)=>b[1][0]-a[1][0]).slice(0,10);
+ $('t_prod').innerHTML='<tr><th>#</th><th>Code</th><th>Product</th><th class="n">Sales</th><th class="n">Units</th></tr>'+top.map((t,i)=>`<tr><td>${i+1}</td><td>${t[0]}</td><td>${D.names[t[0]]}</td><td class="n">${gbp(t[1][0])}</td><td class="n">${fmt(t[1][1])}</td></tr>`).join('');
+ // pivot
+ const cols=D.countries.map((c,i)=>i).filter(i=>inC(i)),rows=D.months.map((m,i)=>i).filter(inM),g={};let mx=1;
+ D.mc.forEach(r=>{g[r[0]+'_'+r[1]]=r[2]});rows.forEach(m=>cols.forEach(c=>{mx=Math.max(mx,g[m+'_'+c]||0)}));
+ const colt=cols.map(c=>rows.reduce((a,m)=>a+(g[m+'_'+c]||0),0));
+ $('t_pivot').innerHTML='<tr><th>Month</th>'+cols.map(c=>`<th class="n">${D.countries[c].replace('Other countries','Other')}</th>`).join('')+'<th class="n">Total</th></tr>'+rows.map(m=>{const t=cols.reduce((a,c)=>a+(g[m+'_'+c]||0),0);return `<tr><td>${ML(D.months[m])}</td>`+cols.map(c=>{const v=g[m+'_'+c]||0;return `<td class="n" style="background:rgba(154,63,28,${(.6*v/mx).toFixed(2)})">${fmt(v)}</td>`}).join('')+`<td class="n"><b>${fmt(t)}</b></td></tr>`}).join('')+'<tr><td><b>Total</b></td>'+colt.map(v=>`<td class="n"><b>${fmt(v)}</b></td>`).join('')+`<td class="n"><b>${fmt(colt.reduce((a,b)=>a+b,0))}</b></td></tr>`;
+}
+// heatmap
+{const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],hrs=[...Array(14).keys()].map(i=>i+6),v={};let mx=1;D.heat.forEach(r=>{v[r[0]+'_'+r[1]]=r[2];mx=Math.max(mx,r[2])});
+ const pl=40,cw=(900-pl)/hrs.length,ch=26;let s='';
+ hrs.forEach((h,j)=>{s+=`<text x="${pl+j*cw+cw/2}" y="14" text-anchor="middle">${h}h</text>`});
+ days.forEach((d,i)=>{s+=`<text x="${pl-6}" y="${28+i*ch+ch/2+4}" text-anchor="end">${d}</text>`;hrs.forEach((h,j)=>{const x=v[i+'_'+h]||0;s+=`<rect class="hc" data-t="${d} ${h}:00, ${gbp(x)}" x="${pl+j*cw}" y="${22+i*ch+6}" width="${cw-2}" height="${ch-2}" fill="rgba(154,63,28,${(.08+.92*x/mx).toFixed(2)})"/>`})});
+ $('c_heat').innerHTML=s;$('c_heat').querySelectorAll('.hc').forEach(r=>{r.onmousemove=e=>showTip(e,r.dataset.t);r.onmouseleave=hideTip})}
+draw();
+})().catch(e=>{document.body.insertAdjacentHTML('beforeend','<p style="padding:20px">Could not load the data files: '+e+'</p>')});
+</script></body></html>
