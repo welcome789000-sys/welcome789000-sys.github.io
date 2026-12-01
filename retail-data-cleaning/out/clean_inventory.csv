@@ -1,0 +1,26 @@
+sku,product,category,stock_on_hand,reorder_level,unit_cost,list_price,stock_flag
+SKU001,Non-stick pan 28cm,Kitchen,95.0,20.0,210.0,350.0,False
+SKU002,Pressure cooker 6L,Kitchen,30.0,15.0,820.0,1250.0,False
+SKU003,Knife set,Kitchen,24.0,25.0,290.0,480.0,False
+SKU004,Tea kettle,Kitchen,102.0,15.0,230.0,390.0,False
+SKU005,Food storage set,Kitchen,130.0,30.0,150.0,260.0,False
+SKU006,Blender 1.5L,Kitchen,2.0,20.0,640.0,980.0,False
+SKU007,Cotton sheet set,Bedding,65.0,30.0,430.0,720.0,False
+SKU008,Pillow pair,Bedding,2.0,25.0,190.0,340.0,False
+SKU009,Duvet 200x220,Bedding,0.0,25.0,900.0,1450.0,True
+SKU010,Blanket fleece,Bedding,41.0,20.0,360.0,610.0,False
+SKU011,Mattress cover,Bedding,68.0,25.0,310.0,530.0,False
+SKU012,Towel set 4pc,Bathroom,15.0,30.0,330.0,560.0,False
+SKU013,Shower curtain,Bathroom,1.0,30.0,95.0,180.0,False
+SKU014,Bath mat,Bathroom,26.0,15.0,80.0,150.0,False
+SKU015,Soap dispenser,Bathroom,8.0,30.0,45.0,90.0,False
+SKU016,Mop with bucket,Cleaning,129.0,15.0,250.0,420.0,False
+SKU017,Detergent 5kg,Cleaning,61.0,25.0,220.0,310.0,False
+SKU018,Vacuum cleaner,Cleaning,75.0,25.0,1450.0,2100.0,False
+SKU019,Microfiber cloths x10,Cleaning,38.0,25.0,40.0,85.0,False
+SKU020,Laundry basket,Cleaning,6.0,20.0,90.0,160.0,False
+SKU021,Wall clock,Decor,5.0,30.0,150.0,270.0,False
+SKU022,Table lamp,Decor,88.0,25.0,380.0,640.0,False
+SKU023,Cushion cover x2,Decor,7.0,15.0,100.0,190.0,False
+SKU024,Photo frame set,Decor,0.0,15.0,120.0,230.0,True
+SKU025,Area rug 160x230,Decor,72.0,15.0,1150.0,1850.0,False
