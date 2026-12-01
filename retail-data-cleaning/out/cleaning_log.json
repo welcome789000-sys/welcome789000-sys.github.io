@@ -1,0 +1,182 @@
+[
+ {
+  "file": "orders",
+  "issue": "raw rows loaded",
+  "rows": 2695,
+  "action": "starting point"
+ },
+ {
+  "file": "orders",
+  "issue": "exact duplicate rows",
+  "rows": 95,
+  "action": "dropped"
+ },
+ {
+  "file": "orders",
+  "issue": "same order_id entered twice",
+  "rows": 0,
+  "action": "kept the first, dropped the rest"
+ },
+ {
+  "file": "orders",
+  "issue": "city spelling variants",
+  "rows": 535,
+  "action": "mapped to one standard value"
+ },
+ {
+  "file": "orders",
+  "issue": "status spelling variants",
+  "rows": 255,
+  "action": "mapped to one standard value"
+ },
+ {
+  "file": "orders",
+  "issue": "channel spelling variants",
+  "rows": 407,
+  "action": "mapped to one standard value"
+ },
+ {
+  "file": "orders",
+  "issue": "payment method spelling variants",
+  "rows": 339,
+  "action": "mapped to one standard value"
+ },
+ {
+  "file": "orders",
+  "issue": "city blank",
+  "rows": 148,
+  "action": "filled from the customer table when the customer is known, else 'Unknown'"
+ },
+ {
+  "file": "orders",
+  "issue": "status blank",
+  "rows": 23,
+  "action": "dropped, cannot tell if the sale happened"
+ },
+ {
+  "file": "orders",
+  "issue": "customer_id typed differently (lowercase, no dash)",
+  "rows": 181,
+  "action": "standardised to C-0000"
+ },
+ {
+  "file": "orders",
+  "issue": "customer_id missing",
+  "rows": 20,
+  "action": "kept the sale, customer set to 'Unknown'"
+ },
+ {
+  "file": "orders",
+  "issue": "sku in lowercase",
+  "rows": 151,
+  "action": "uppercased"
+ },
+ {
+  "file": "orders",
+  "issue": "date missing or impossible (e.g. 31/02/2025)",
+  "rows": 23,
+  "action": "dropped"
+ },
+ {
+  "file": "orders",
+  "issue": "date outside 2025 (shop data covers 2025 only)",
+  "rows": 15,
+  "action": "dropped"
+ },
+ {
+  "file": "orders",
+  "issue": "quantity written with text (e.g. '2 pcs')",
+  "rows": 73,
+  "action": "kept the number"
+ },
+ {
+  "file": "orders",
+  "issue": "unit_price written with 'EGP' or thousands commas",
+  "rows": 295,
+  "action": "converted to a plain number"
+ },
+ {
+  "file": "orders",
+  "issue": "discount in 3 styles (10%, 0.1, 10) or blank",
+  "rows": 2539,
+  "action": "all converted to a 0 to 1 fraction, blank = 0"
+ },
+ {
+  "file": "orders",
+  "issue": "quantity missing",
+  "rows": 47,
+  "action": "dropped, cannot compute revenue"
+ },
+ {
+  "file": "orders",
+  "issue": "negative quantity",
+  "rows": 28,
+  "action": "dropped, looks like a keying error"
+ },
+ {
+  "file": "orders",
+  "issue": "quantity above 50 (99, 250, 999), no order has more than 3 normally",
+  "rows": 31,
+  "action": "dropped as outliers, listed in out/removed_outliers.csv"
+ },
+ {
+  "file": "inventory",
+  "issue": "category in UPPERCASE",
+  "rows": 6,
+  "action": "title-cased"
+ },
+ {
+  "file": "inventory",
+  "issue": "stock written as '12 pcs'",
+  "rows": 2,
+  "action": "kept the number"
+ },
+ {
+  "file": "inventory",
+  "issue": "negative stock",
+  "rows": 2,
+  "action": "kept, flagged in the stock_flag column, shown as 0 in the dashboard"
+ },
+ {
+  "file": "orders",
+  "issue": "sku not in inventory",
+  "rows": 0,
+  "action": "dropped"
+ },
+ {
+  "file": "orders",
+  "issue": "unit_price missing",
+  "rows": 63,
+  "action": "filled with that product's list price (an assumption, flagged in price_imputed)"
+ },
+ {
+  "file": "customers",
+  "issue": "raw rows loaded",
+  "rows": 329,
+  "action": "starting point"
+ },
+ {
+  "file": "customers",
+  "issue": "duplicate rows",
+  "rows": 9,
+  "action": "dropped"
+ },
+ {
+  "file": "customers",
+  "issue": "city blank",
+  "rows": 16,
+  "action": "set to 'Unknown'"
+ },
+ {
+  "file": "customers",
+  "issue": "phone missing",
+  "rows": 18,
+  "action": "left empty"
+ },
+ {
+  "file": "orders",
+  "issue": "clean rows kept",
+  "rows": 2433,
+  "action": "2433 of 2695 raw rows (90.3%)"
+ }
+]
