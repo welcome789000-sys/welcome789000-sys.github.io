@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retail sales analysis 2025 | Ahmed Thabet</title><meta name="description" content="A small sales analysis project: revenue by month and category, with the data file included."><style>body{font-family:Georgia,'Times New Roman',serif;background:#faf7f2;color:#222;line-height:1.7;margin:0}
+.w{max-width:720px;margin:0 auto;padding:0 22px}
+a{color:#9a3f1c}
+h1,h2,h3{font-weight:600;line-height:1.25}
+nav{padding:22px 0;font-family:system-ui,Arial,sans-serif;font-size:15px;display:flex;gap:20px;border-bottom:1px solid #e4ddd0}
+nav b{margin-right:auto}
+nav a{color:#444;text-decoration:none}
+h1{font-size:2.1rem;margin:46px 0 8px}
+h2{font-size:1.35rem;margin:44px 0 10px}
+p{margin:0 0 14px}
+.muted{color:#6b645a}
+ul{padding-left:20px}li{margin-bottom:6px}
+.note{background:#f0e9db;padding:12px 16px;font-size:.95rem;border-left:3px solid #b5542d}
+table{border-collapse:collapse;width:100%;font-family:system-ui,Arial,sans-serif;font-size:14px}
+td,th{padding:7px 10px;border-bottom:1px solid #e4ddd0;text-align:left}
+svg{width:100%;height:auto;margin:10px 0 4px}
+footer{margin:60px 0 40px;padding-top:18px;border-top:1px solid #e4ddd0;font-size:.9rem;color:#6b645a}
+@media(max-width:520px){nav{flex-wrap:wrap;gap:10px}h1{font-size:1.7rem}}</style></head><body><div class="w">
+<nav><b>Ahmed Thabet</b><a href="../">Home</a><a href="../#contact">Contact</a></nav>
+<h1>Retail sales analysis, 2025</h1>
+<p class="muted">Excel + Python practice project</p>
+<div class="note">The data in this project is made up for practice. It is not from a real shop. I used it to practise cleaning a sales table, summarising it and reading the result.</div>
+<h2>The question</h2>
+<p>A small shop owner has a list of orders for the year. Which months bring the most money, and which product categories carry the business?</p>
+<h2>The data</h2>
+<p>3,037 orders, 5 categories, January to December 2025. The file has one row per month and category: number of orders and revenue in Egyptian pounds. <a href="sales_2025.csv">Download the CSV</a> and check the numbers yourself.</p>
+<h2>What I found</h2>
+<ul>
+<li>Total revenue was <b>1,345,153 EGP</b> across 3,037 orders. The average order was 443 EGP.</li>
+<li>The best month was <b>Sep</b> (154,895 EGP). The weakest was <b>Jan</b> (85,552 EGP).</li>
+<li><b>Electronics</b> brought in 35% of revenue from only 270 orders, while <b>Groceries</b> had the most orders (1119) but a much smaller share.</li>
+</ul>
+<h2>Revenue by month</h2><svg viewBox="0 0 640 280" role="img" aria-label="Monthly revenue bar chart"><rect x="46.0" y="128.5" width="38.0" height="121.5" fill="#b5542d"/><text x="65.0" y="268" font-size="12" text-anchor="middle" fill="#555">Jan</text><text x="65.0" y="124.5" font-size="10" text-anchor="middle" fill="#333">86k</text><rect x="96.0" y="120.4" width="38.0" height="129.6" fill="#b5542d"/><text x="115.0" y="268" font-size="12" text-anchor="middle" fill="#555">Feb</text><text x="115.0" y="116.4" font-size="10" text-anchor="middle" fill="#333">91k</text><rect x="146.0" y="72.6" width="38.0" height="177.4" fill="#b5542d"/><text x="165.0" y="268" font-size="12" text-anchor="middle" fill="#555">Mar</text><text x="165.0" y="68.6" font-size="10" text-anchor="middle" fill="#333">125k</text><rect x="196.0" y="119.7" width="38.0" height="130.3" fill="#b5542d"/><text x="215.0" y="268" font-size="12" text-anchor="middle" fill="#555">Apr</text><text x="215.0" y="115.7" font-size="10" text-anchor="middle" fill="#333">92k</text><rect x="246.0" y="99.8" width="38.0" height="150.2" fill="#b5542d"/><text x="265.0" y="268" font-size="12" text-anchor="middle" fill="#555">May</text><text x="265.0" y="95.8" font-size="10" text-anchor="middle" fill="#333">106k</text><rect x="296.0" y="77.2" width="38.0" height="172.8" fill="#b5542d"/><text x="315.0" y="268" font-size="12" text-anchor="middle" fill="#555">Jun</text><text x="315.0" y="73.2" font-size="10" text-anchor="middle" fill="#333">122k</text><rect x="346.0" y="121.2" width="38.0" height="128.8" fill="#b5542d"/><text x="365.0" y="268" font-size="12" text-anchor="middle" fill="#555">Jul</text><text x="365.0" y="117.2" font-size="10" text-anchor="middle" fill="#333">91k</text><rect x="396.0" y="111.9" width="38.0" height="138.1" fill="#b5542d"/><text x="415.0" y="268" font-size="12" text-anchor="middle" fill="#555">Aug</text><text x="415.0" y="107.9" font-size="10" text-anchor="middle" fill="#333">97k</text><rect x="446.0" y="30.0" width="38.0" height="220.0" fill="#7a2e12"/><text x="465.0" y="268" font-size="12" text-anchor="middle" fill="#555">Sep</text><text x="465.0" y="26.0" font-size="10" text-anchor="middle" fill="#333">155k</text><rect x="496.0" y="101.9" width="38.0" height="148.1" fill="#b5542d"/><text x="515.0" y="268" font-size="12" text-anchor="middle" fill="#555">Oct</text><text x="515.0" y="97.9" font-size="10" text-anchor="middle" fill="#333">104k</text><rect x="546.0" y="37.5" width="38.0" height="212.5" fill="#b5542d"/><text x="565.0" y="268" font-size="12" text-anchor="middle" fill="#555">Nov</text><text x="565.0" y="33.5" font-size="10" text-anchor="middle" fill="#333">150k</text><rect x="596.0" y="68.9" width="38.0" height="181.1" fill="#b5542d"/><text x="615.0" y="268" font-size="12" text-anchor="middle" fill="#555">Dec</text><text x="615.0" y="64.9" font-size="10" text-anchor="middle" fill="#333">128k</text></svg>
+<p class="muted">Revenue in thousands of EGP. The darkest bar is the best month.</p>
+<h2>Revenue by category</h2><svg viewBox="0 0 640 230" role="img" aria-label="Revenue by category"><text x="0" y="26" font-size="14" fill="#222">Electronics</text><rect x="120" y="10" width="380.0" height="24" fill="#b5542d"/><text x="508.0" y="28" font-size="13" fill="#333">35%</text><text x="0" y="70" font-size="14" fill="#222">Clothing</text><rect x="120" y="54" width="294.1" height="24" fill="#b5542d"/><text x="422.1" y="72" font-size="13" fill="#333">27%</text><text x="0" y="114" font-size="14" fill="#222">Home</text><rect x="120" y="98" width="282.7" height="24" fill="#b5542d"/><text x="410.7" y="116" font-size="13" fill="#333">26%</text><text x="0" y="158" font-size="14" fill="#222">Groceries</text><rect x="120" y="142" width="76.3" height="24" fill="#b5542d"/><text x="204.3" y="160" font-size="13" fill="#333">7%</text><text x="0" y="202" font-size="14" fill="#222">Stationery</text><rect x="120" y="186" width="37.6" height="24" fill="#b5542d"/><text x="165.6" y="204" font-size="13" fill="#333">4%</text></svg>
+<table><tr><th>Category</th><th>Revenue (EGP)</th><th>Orders</th><th>Avg. order</th></tr><tr><td>Electronics</td><td>477,420</td><td>270</td><td>1,768</td></tr><tr><td>Clothing</td><td>369,502</td><td>549</td><td>673</td></tr><tr><td>Home</td><td>355,122</td><td>443</td><td>802</td></tr><tr><td>Groceries</td><td>95,890</td><td>1119</td><td>86</td></tr><tr><td>Stationery</td><td>47,219</td><td>656</td><td>72</td></tr></table>
+<h2>What I would tell the owner</h2>
+<p>Stock up before Sep, since that is when customers spend most. Do not judge a category by how many orders it gets: high-priced categories earn more from fewer sales. Slow months are the right time to run offers.</p>
+<h2>Tools and limits</h2>
+<p>I summed the orders by month and category with Python. You can get the same numbers from the CSV with an Excel pivot table. The data is simulated, so the patterns are only an exercise and say nothing about a real shop.</p>
+<footer>Ahmed Thabet, Rashid, Egypt</footer></div><script data-goatcounter="https://ahmedthabet.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
