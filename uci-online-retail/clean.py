@@ -22,7 +22,9 @@ cols = ["InvoiceNo", "StockCode", "Description", "Quantity", "InvoiceDate", "Uni
 # 1 exact duplicates
 dup = df.duplicated(subset=cols, keep="first")
 step("1 duplicates", "every column identical to an earlier row", "dropped (kept the first copy)", dup.sum(), df[dup].value.sum())
-df[dup][["row_id", "InvoiceNo", "StockCode", "Quantity", "UnitPrice", "CustomerID"]].to_csv("out/removed_duplicates.csv", index=False)  # compact: the other columns are identical to the kept copy
+dd = df[dup][["row_id", "InvoiceNo", "StockCode"]]
+h = len(dd) // 2
+dd.iloc[:h].to_csv("out/removed_duplicates_1.csv", index=False); dd.iloc[h:].to_csv("out/removed_duplicates_2.csv", index=False)  # compact: all other columns are identical to the kept copy
 df = df[~dup].copy()
 
 # 2 invoice numbers starting with A (bad debt adjustments)
@@ -36,7 +38,7 @@ NONPROD = re.compile(r"^(POST|DOT|M|C2|D|S|BANK CHARGES|AMAZONFEE|CRUK|B|PADS|AD
 np_ = df.StockCode.str.match(NONPROD)
 step("3 non-merchandise", "stock code is postage, manual entry, fees, discount line, samples or gift voucher (list in clean.py)",
      "excluded from product sales", np_.sum(), df[np_].value.sum())
-df[np_].to_csv("out/removed_non_merchandise.csv", index=False)
+df[np_][["row_id", "InvoiceNo", "StockCode", "Quantity", "UnitPrice", "CustomerID"]].to_csv("out/removed_non_merchandise.csv", index=False)
 df = df[~np_].copy()
 
 # 4 cancellations are split off, not deleted
