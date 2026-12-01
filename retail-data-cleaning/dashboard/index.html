@@ -21,7 +21,7 @@ svg{width:100%;height:auto;display:block}
 .bar{cursor:pointer}.bar:hover{opacity:.75}
 text{font-size:11px;fill:#444}
 #tip{position:fixed;pointer-events:none;background:#222;color:#fff;font-size:12px;padding:6px 9px;border-radius:3px;display:none;z-index:9;line-height:1.4;max-width:220px}
-table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:5px 8px;border-bottom:1px solid #eee5d6;text-align:left}th{color:#6b645a;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:5px 8px;border-bottom:1px solid #eee5d6;text-align:left}th{color:#6b645a;font-weight:600}.table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#b5542d #f0e9db}.table-scroll:focus-visible{outline:2px solid #9a3f1c;outline-offset:3px}.table-scroll table{min-width:420px}.table-hint{font-size:12px;color:#6b645a;margin:0 0 6px}
 .low{color:#b3261e;font-weight:600}.muted{color:#6b645a;font-size:12px}
 @media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.card.full{grid-column:1}}
 </style></head><body><div class="w">
@@ -39,7 +39,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:5px 8px;b
 <div class="card"><h2>Revenue by category <span class="muted">(click a bar to filter)</span></h2><div id="c_cat"></div></div>
 <div class="card"><h2>Revenue by city <span class="muted">(click a bar to filter)</span></h2><div id="c_city"></div></div>
 <div class="card"><h2>Top 8 products by revenue</h2><div id="c_prod"></div></div>
-<div class="card"><h2>Stock at or below reorder level</h2><div id="c_stock"></div><div class="muted">Stock is a snapshot, so it ignores the date, city and channel filters.</div></div>
+<div class="card"><h2>Stock at or below reorder level</h2><p class="table-hint">Swipe sideways to see all columns.</p><div id="c_stock" class="table-scroll" role="region" aria-label="Stock at or below reorder level" tabindex="0"></div><div class="muted">Stock is a snapshot, so it ignores the date, city and channel filters.</div></div>
 </div>
 <p class="muted">Revenue = quantity x unit price x (1 - discount). Margin uses the unit cost from the inventory file. Default status is Delivered, so cancelled and returned orders are left out of revenue.</p>
 </div><div id="tip"></div>
