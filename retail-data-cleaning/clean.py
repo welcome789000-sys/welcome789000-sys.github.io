@@ -100,6 +100,7 @@ o["revenue"]=(o.quantity*o.unit_price*(1-o.discount)).round(2)
 o["month"]=o.order_date.dt.strftime("%Y-%m"); o["order_date"]=o.order_date.dt.strftime("%Y-%m-%d")
 o=o.sort_values("order_id")
 note("orders","clean rows kept",len(o),f"{len(o)} of {raw_n} raw rows ({len(o)/raw_n:.1%})")
-o.to_csv("out/clean_orders.csv",index=False); inv.to_csv("out/clean_inventory.csv",index=False); c.to_csv("out/clean_customers.csv",index=False)
+# the saved file leaves out columns you can rebuild: product/unit_cost via sku + clean_inventory.csv, month from order_date
+o.drop(columns=["list_price","unit_cost","month","product"]).to_csv("out/clean_orders.csv",index=False); inv.to_csv("out/clean_inventory.csv",index=False); c.to_csv("out/clean_customers.csv",index=False)
 json.dump(log,open("out/cleaning_log.json","w"),indent=1)
 for l in log: print(f'{l["file"]:10}{l["rows"]:6}  {l["issue"]}')
