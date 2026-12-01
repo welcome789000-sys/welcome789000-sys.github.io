@@ -1,0 +1,26 @@
+sku,product,category,stock_on_hand,reorder_level,unit_cost,list_price
+SKU001,Non-stick pan 28cm,KITCHEN,95,20,210,350
+sku002,Pressure cooker 6L,KITCHEN,30 pcs,15,820,1250
+SKU003,Knife set,Kitchen,24,25,290,480
+SKU004,Tea kettle,Kitchen,102,15,230,390
+SKU005,Food storage set,Kitchen,130,30,150,260
+SKU006,Blender 1.5L,Kitchen,2,20,640,980
+SKU007,Cotton sheet set,Bedding,65,30,430,720.00
+SKU008,Pillow pair,BEDDING,2,25,EGP 190,340.00
+SKU009,Duvet 200x220,BEDDING,-1,25,900,"1,450.00"
+SKU010,Blanket fleece,Bedding,41,20,360,610
+sku011,Mattress cover,Bedding,68,25,310,530
+SKU012,Towel set 4pc,Bathroom,15,30,330,560
+SKU013,Shower curtain,Bathroom,1,30,95,180
+SKU014,Bath mat,Bathroom,26,15,80,150
+SKU015,Soap dispenser,BATHROOM,8,30,45,90.00
+SKU016,Mop with bucket,Cleaning,129,15,EGP 250,420.00
+SKU017,Detergent 5kg,CLEANING,61,25,EGP 220,310.00
+SKU018,Vacuum cleaner,Cleaning,75,25,EGP 1450,"2,100.00"
+SKU019,Microfiber cloths x10,Cleaning,38,25,EGP 40,85.00
+SKU020,Laundry basket,Cleaning,6,20,90,160
+SKU021,Wall clock,Decor,5,30,150,270
+SKU022,Table lamp,Decor,88,25,380,640
+SKU023,Cushion cover x2,Decor,7,15,100,190
+SKU024,Photo frame set,Decor,-4 pcs,15,120,230
+SKU025,Area rug 160x230,Decor,72,15,1150,"1,850.00"
