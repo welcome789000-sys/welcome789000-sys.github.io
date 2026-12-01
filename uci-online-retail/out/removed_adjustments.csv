@@ -1,0 +1,4 @@
+InvoiceNo,StockCode,Description,Quantity,InvoiceDate,UnitPrice,CustomerID,Country,row_id,value
+A563185,B,Adjust bad debt,1,2011-08-12 14:50:00,11062.06,,United Kingdom,299984,11062.06
+A563186,B,Adjust bad debt,1,2011-08-12 14:51:00,-11062.06,,United Kingdom,299985,-11062.06
+A563187,B,Adjust bad debt,1,2011-08-12 14:52:00,-11062.06,,United Kingdom,299986,-11062.06
