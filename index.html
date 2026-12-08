@@ -10,13 +10,14 @@ h1{font-size:2.1rem;margin:46px 0 8px}
 h2{font-size:1.35rem;margin:44px 0 10px}
 p{margin:0 0 14px}
 .muted{color:#6b645a}
+.finding{color:#443f38}
 ul{padding-left:20px}li{margin-bottom:6px}
 .note{background:#f0e9db;padding:12px 16px;font-size:.95rem;border-left:3px solid #b5542d}
 table{border-collapse:collapse;width:100%;font-family:system-ui,Arial,sans-serif;font-size:14px}
 td,th{padding:7px 10px;border-bottom:1px solid #e4ddd0;text-align:left}
 svg{width:100%;height:auto;margin:10px 0 4px}
 footer{margin:60px 0 40px;padding-top:18px;border-top:1px solid #e4ddd0;font-size:.9rem;color:#6b645a}
-@media(max-width:520px){nav{flex-wrap:wrap;gap:10px}h1{font-size:1.7rem}}</style></head><body><div class="w">
+@media(max-width:520px){nav{flex-wrap:wrap;gap:10px}h1{font-size:1.7rem}.finding{font-size:1.08rem;line-height:1.62}}</style></head><body><div class="w">
 <nav><b>Ahmed Thabet</b><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <h1>Hi, I'm Ahmed.</h1>
 <p>I'm a computer science student at Damanhour University in Egypt. I like turning messy tables into answers someone can act on, and I'm building my skills in data analysis with Excel, Python and SQL.</p>
@@ -24,24 +25,24 @@ footer{margin:60px 0 40px;padding-top:18px;border-top:1px solid #e4ddd0;font-siz
 <h2 id="work">Work</h2>
 <h3><a href="uci-online-retail/">Real retail data: what to fix, what to exclude, what to show the owner</a></h3>
 <p>541,909 real transactions from a UK online shop (UCI Online Retail, CC BY 4.0). Every cleaning rule is counted, the rows I removed are saved, and a short "decisions" section explains how I handle returns, missing customers and cancelled orders before giving a number to an owner. There is an interactive dashboard with filters by month and country.</p>
-<p class="muted">Finding: a raw quantity times price sum gives £9,747,748, but the cleaned view is £9.92m gross sales, £183k returns and £9.73m net, and September to November 2011 made 37.6% of the twelve months.</p>
+<p class="muted finding">Finding: a raw quantity times price sum gives £9,747,748, but the cleaned view is £9.92m gross sales, £183k returns and £9.73m net, and September to November 2011 made 37.6% of the twelve months.</p>
 <a href="uci-online-retail/dashboard/"><img src="uci-online-retail/shots/1-dashboard.svg" alt="Preview of the real-data dashboard: gross sales by month, by country and return rates" style="width:100%;border:1px solid #e4ddd0;margin:6px 0 18px" loading="lazy"></a>
 <h3><a href="retail-data-cleaning/">Cleaning messy shop data, then an interactive dashboard</a></h3>
 <p>Orders, customers and stock files for a made-up shop (synthetic data, labelled as such) with duplicates, five date formats, misspelled cities and impossible values. The page lists every cleaning step with counts, and the dashboard lets you filter by month, city, category and channel.</p>
-<p class="muted">Finding: November was the best month, but with a 20.6% average discount against 4.3% the rest of the year, and a margin of 23.2% against 35.7%.</p>
-<a href="retail-data-cleaning/dashboard/"><img src="retail-data-cleaning/shots/1-dashboard.svg" alt="Preview of the sales dashboard: revenue by month, category and city, top products and low stock" style="width:100%;border:1px solid #e4ddd0;margin:6px 0 18px" loading="lazy"></a>
+<p class="muted finding">Finding: November was the best month, but with a 20.6% average discount against 4.3% the rest of the year, and a margin of 23.2% against 35.7%.</p>
+<a href="retail-data-cleaning/dashboard/"><img src="retail-data-cleaning/shots/1-dashboard.png" alt="Preview of the sales dashboard: revenue by month, category and city, top products and low stock" style="width:100%;border:1px solid #e4ddd0;margin:6px 0 18px" loading="lazy"></a>
 <h3><a href="egypt-economy/">Egypt's economy, 2000 to 2024</a></h3>
 <p>How inflation, growth and unemployment in Egypt changed over 25 years, using real World Bank data. Charts, findings, the CSV file and the Python script, so you can check every number.</p>
-<p class="muted">Finding: average inflation rose from 7.9% (2000 to 2010) to 17.4% (2017 to 2024).</p>
+<p class="muted finding">Finding: average inflation rose from 7.9% (2000 to 2010) to 17.4% (2017 to 2024).</p>
 <h3><a href="internet-use/">Internet use in Egypt compared with four countries</a></h3>
 <p>How fast Egypt caught up from almost zero in 2000, and where it stands next to Morocco, Turkiye, Saudi Arabia and Jordan. World Bank data, charts, CSV and script.</p>
-<p class="muted">Finding: Egypt went from 0.6% to 74% of people online, but is still the lowest of the five in 2023.</p>
+<p class="muted finding">Finding: Egypt went from 0.6% to 74% of people online, but is still the lowest of the five in 2023.</p>
 <h3><a href="income-life-excel/">Income and life expectancy, Egypt and four countries</a></h3>
 <p>An Excel workbook with SUMIFS formulas and charts, built on World Bank data. You can download it and change the numbers.</p>
-<p class="muted">Finding: Egypt's life expectancy rose only 3.7 years from 2000 to 2022, the smallest gain of the five.</p>
+<p class="muted finding">Finding: Egypt's life expectancy rose only 3.7 years from 2000 to 2022, the smallest gain of the five.</p>
 <h3><a href="sql-analysis/">The same data in SQL</a></h3>
 <p>Five SQLite queries (GROUP BY, self join, window functions) with their results, the CSV and the script.</p>
-<p class="muted">Finding: Egypt is 40.5% of the five countries' population but has the lowest average life expectancy.</p>
+<p class="muted finding">Finding: Egypt is 40.5% of the five countries' population but has the lowest average life expectancy.</p>
 <p class="muted">More projects will go here as I finish them.</p>
 <h2 id="skills">What I use</h2>
 <ul><li>Excel: tables, formulas (SUMIFS), charts</li><li>Python (pandas): cleaning messy tables (including a real 541,909-row dataset), pivot-style summaries with pivot_table, a plain JavaScript dashboard</li><li>SQL: learning it now</li><li>Statistics: averages, spread, comparing groups</li></ul>
