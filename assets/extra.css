@@ -1,0 +1,20 @@
+/* ---------- hero sub line ---------- */
+.hero-sub{
+  margin-top:20px;font-size:1rem;line-height:1.8;
+  color:rgba(243,236,223,.72);max-width:44ch;
+}
+
+/* ---------- project lead line: what the owner needed to know ---------- */
+.need{
+  margin-top:16px;padding-left:16px;border-left:2px solid var(--line);
+  font-family:var(--serif);font-size:1.13rem;line-height:1.5;
+  color:var(--ink);max-width:44ch;
+}
+
+/* ---------- training group ---------- */
+.train{padding:0 0 24px}
+.train-head{padding:76px 0 8px}
+.about-note{
+  font-size:1rem;font-weight:500;color:var(--ink);
+  border-top:1px solid var(--line);padding-top:20px;margin-top:28px;max-width:46ch;
+}
