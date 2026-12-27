@@ -4,24 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ahmed Thabet · Data analyst</title>
-<meta name="description" content="Ahmed Thabet, data analyst in Rashid, Egypt. Excel, SQL and Python: cleaning messy data, checking the numbers, and showing what they actually say.">
+<meta name="description" content="Ahmed Thabet, data analyst in Rashid, Egypt. I clean messy sales files and turn them into dashboards you can act on. Excel, SQL and Python.">
 <meta property="og:title" content="Ahmed Thabet · Data analyst">
-<meta property="og:description" content="Six data projects with their numbers, their source and their code.">
+<meta property="og:description" content="I clean messy sales files and turn them into dashboards you can act on. Real projects with their numbers, their source and their code.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23191510'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Georgia,serif' text-anchor='middle' fill='%23f7f3ea'%3EAT%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/extra.css">
 </head>
 <body>
 
 <header class="head" id="head">
   <div class="wrap head-in">
-    <a class="brand" href="#top"><span class="brand-mark">AT</span><span class="brand-name">أحمد ثابت</span></a>
+    <a class="brand" href="#top"><span class="brand-mark">AT</span><span class="brand-name">Ahmed Thabet</span></a>
     <nav class="nav">
       <a href="#work">Work</a>
+      <a href="#training">Training</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <a class="pill" href="mailto:ahmed.thabet.data@gmail.com">كلمني</a>
+      <a class="pill" href="mailto:ahmed.thabet.data@gmail.com">Email</a>
     </nav>
   </div>
 </header>
@@ -31,7 +33,7 @@
   <section class="hero">
     <div class="wrap">
       <div class="hero-top">
-        <p class="eyebrow"><span class="dot"></span>محلل بيانات <span class="sep">/</span> Rashid, Egypt</p>
+        <p class="eyebrow"><span class="dot"></span>Data analyst <span class="sep">/</span> Rashid, Egypt</p>
         <p class="name-en">Ahmed Thabet</p>
       </div>
 
@@ -39,21 +41,22 @@
 
       <div class="hero-grid">
         <div class="hero-left">
-          <p class="hero-h">Data analyst. I clean messy data and show what it actually says.</p>
+          <p class="hero-h">I clean messy sales files and turn them into dashboards you can act on.</p>
+          <p class="hero-sub">Excel, SQL and Python. Every number below has a source you can open, and a script that produces it again.</p>
           <div class="hero-cta">
-            <a class="btn" href="#work">شوف الشغل <span class="ar-in">·</span> See the work</a>
+            <a class="btn" href="#work">See the work</a>
             <a class="link-arrow" href="mailto:ahmed.thabet.data@gmail.com">ahmed.thabet.data@gmail.com</a>
           </div>
         </div>
         <div class="hero-right">
-          <p lang="ar" dir="rtl">بشتغل بـ Excel و Python و SQL. الفكرة عندي بسيطة: افتح الملف، شوف الصفوف، قرر إيه اللي يتحسب وإيه اللي يتشال، واكتب كل خطوة. كل مشروع هنا فيه أرقامه ومصدره والكود بتاعه.</p>
+          <p lang="ar" dir="rtl">بستلم ملفات البيع المتلخبطة وأرجعها دشبورد تقدر تقرر منه.</p>
         </div>
       </div>
 
       <ul class="facts">
         <li><b>6</b> projects</li>
         <li><b>541,909</b> real rows cleaned</li>
-        <li><b>Excel · Python · SQL</b></li>
+        <li><b>Excel · SQL · Python</b></li>
         <li><b>Open</b> to junior roles and paid internships</li>
       </ul>
     </div>
@@ -62,22 +65,17 @@
   <section class="work" id="work">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="label"><span lang="ar" dir="rtl">الشغل</span> <span class="slash">/</span> Work</p>
-        <h2>Six projects, each with its numbers.</h2>
-        <p class="sec-sub">Real public data where I could get it, a synthetic set where I could not, and the code open in every case. No number here without a source.</p>
+        <p class="label">Work</p>
+        <h2>Real work, with the numbers behind it.</h2>
+        <p class="sec-sub">A real dataset and a shop scenario I built to practise on. Each page shows the numbers, where they came from, and the code that makes them again. Nothing here is a figure I cannot point to.</p>
       </div>
 
-      <div class="filters" role="group" aria-label="Filter projects">
-        <button class="chip is-on" data-filter="all">الكل <span>All</span></button>
-        <button class="chip" data-filter="real">بيانات حقيقية <span>Real data</span></button>
-        <button class="chip" data-filter="practice">تدريب <span>Practice</span></button>
-      </div>
-
-      <article class="proj reveal" data-kind="real">
+      <article class="proj reveal">
         <div class="proj-text">
           <p class="proj-num">01</p>
           <p class="proj-kicker">Real data · UCI Online Retail</p>
-          <h3>What to fix, what to exclude, and what to show the owner</h3>
+          <h3>What counts as a sale, row by row</h3>
+          <p class="need">The shop needed to know how much it really sold, where, and what returns cost it. The raw total of £9.75m mixed sales with credit notes, postage and fees, so the job was deciding row by row what counts, and showing £183k of returns as its own line.</p>
           <p class="proj-desc">541,909 transactions from a real UK gift shop. Every cleaning rule is counted, the removed rows are saved with their original row numbers, and a decisions section explains how I treat returns, missing customers and cancelled orders before I hand an owner a number.</p>
           <p class="stat"><b>£9.73m</b><span>net sales after cleaning a raw £9.75m, with £183k of returns the raw sum hides</span></p>
           <ul class="tags"><li>Python</li><li>pandas</li><li>JS dashboard</li><li>CC BY 4.0</li></ul>
@@ -95,11 +93,12 @@
         </figure>
       </article>
 
-      <article class="proj alt reveal" data-kind="practice">
+      <article class="proj alt reveal">
         <div class="proj-text">
           <p class="proj-num">02</p>
-          <p class="proj-kicker">Practice · synthetic data</p>
+          <p class="proj-kicker">Scenario · synthetic data</p>
           <h3>Cleaning messy shop data, then a dashboard that answers a question</h3>
+          <p class="need">The shop needed to know which month actually lost money, and whether to cut the discount or the returns. November came out at 23.2% margin against 35.7% for the rest of the year, and the discount did the damage.</p>
           <p class="proj-desc">Orders, customers and stock files for a made-up shop, built with duplicates, five date formats, misspelled cities and impossible values. The page lists every cleaning step with its counts; the dashboard filters by month, city, category and channel. The data is synthetic and the page says so.</p>
           <p class="stat"><b>23.2%</b><span>margin in November against 35.7% for the rest of the year. The discount did the damage</span></p>
           <ul class="tags"><li>pandas</li><li>synthetic data</li><li>JS dashboard</li></ul>
@@ -117,74 +116,12 @@
         </figure>
       </article>
 
-      <article class="proj reveal" data-kind="real">
+      <article class="proj reveal">
         <div class="proj-text">
           <p class="proj-num">03</p>
-          <p class="proj-kicker">Real data · World Bank</p>
-          <h3>Egypt's economy, 2000 to 2024</h3>
-          <p class="proj-desc">Inflation, GDP growth and unemployment over 25 years, pulled from the World Bank API. Three charts, the CSV, and the Python script that fetches the numbers again so anyone can check them.</p>
-          <p class="stat"><b>7.9% → 17.4%</b><span>average inflation, 2000–2010 against 2017–2024</span></p>
-          <ul class="tags"><li>Python</li><li>World Bank API</li><li>SVG charts</li></ul>
-          <p class="proj-links">
-            <a href="https://welcome789000-sys.github.io/egypt-economy/">Open project <span class="arr">↗</span></a>
-            <a href="https://github.com/welcome789000-sys/welcome789000-sys.github.io/tree/main/egypt-economy">Code</a>
-          </p>
-        </div>
-        <figure class="proj-shot">
-          <div class="frame">
-            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">welcome789000-sys.github.io/egypt-economy</span></div>
-            <img src="assets/shots/egypt.png" alt="Annual consumer price inflation in Egypt, 2000 to 2024, with the 2017 and 2023 peaks marked" loading="lazy">
-          </div>
-        </figure>
-      </article>
-
-      <article class="proj alt reveal" data-kind="real">
-        <div class="proj-text">
-          <p class="proj-num">04</p>
-          <p class="proj-kicker">Real data · World Bank</p>
-          <h3>Internet use: Egypt against four countries</h3>
-          <p class="proj-desc">How fast Egypt caught up from almost nothing in 2000, and where it stands next to Morocco, Türkiye, Saudi Arabia and Jordan. One chart, one table, and the script behind both.</p>
-          <p class="stat"><b>0.6% → 74%</b><span>of people online between 2000 and 2023, still the lowest of the five</span></p>
-          <ul class="tags"><li>Python</li><li>World Bank API</li><li>comparison</li></ul>
-          <p class="proj-links">
-            <a href="https://welcome789000-sys.github.io/internet-use/">Open project <span class="arr">↗</span></a>
-            <a href="https://github.com/welcome789000-sys/welcome789000-sys.github.io/tree/main/internet-use">Code</a>
-          </p>
-        </div>
-        <figure class="proj-shot">
-          <div class="frame">
-            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">welcome789000-sys.github.io/internet-use</span></div>
-            <img src="assets/shots/internet.png" alt="Line chart of internet users as a share of the population in Egypt, Morocco, Türkiye, Saudi Arabia and Jordan" loading="lazy">
-          </div>
-        </figure>
-      </article>
-
-      <article class="proj reveal" data-kind="real">
-        <div class="proj-text">
-          <p class="proj-num">05</p>
-          <p class="proj-kicker">Excel · World Bank</p>
-          <h3>Income and life expectancy, Egypt and four countries</h3>
-          <p class="proj-desc">A workbook built on World Bank data with SUMIFS, named ranges and charts, plus a Python script that regenerates the same numbers in LibreOffice so the file can be checked. Download it and change any figure.</p>
-          <p class="stat"><b>+3.7 years</b><span>life expectancy gain from 2000 to 2022, the smallest of the five countries</span></p>
-          <ul class="tags"><li>Excel</li><li>SUMIFS</li><li>charts</li></ul>
-          <p class="proj-links">
-            <a href="https://welcome789000-sys.github.io/income-life-excel/">Open project <span class="arr">↗</span></a>
-            <a href="https://github.com/welcome789000-sys/welcome789000-sys.github.io/tree/main/income-life-excel">Code</a>
-          </p>
-        </div>
-        <figure class="proj-shot">
-          <div class="frame">
-            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">welcome789000-sys.github.io/income-life-excel</span></div>
-            <img src="assets/shots/income.png" alt="Bar chart of life expectancy gain from 2000 to 2022 for Morocco, Türkiye, Jordan, Saudi Arabia and Egypt" loading="lazy">
-          </div>
-        </figure>
-      </article>
-
-      <article class="proj alt reveal" data-kind="practice">
-        <div class="proj-text">
-          <p class="proj-num">06</p>
-          <p class="proj-kicker">SQL · SQLite</p>
-          <h3>The same five questions, in SQL</h3>
+          <p class="proj-kicker">Real data · SQL</p>
+          <h3>Egypt against four neighbours, answered in SQL</h3>
+          <p class="need">The question was where Egypt stands next to four neighbours on income, life span and population, answered in SQL so anyone can run it again. Egypt holds 40.5% of the five countries' people and has the lowest average life expectancy of the five.</p>
           <p class="proj-desc">Five queries on one table: GROUP BY, a self join, a window function with LAG and SUM OVER. Every query is shown with its result, and the CSV and the script are in the repo.</p>
           <p class="stat"><b>40.5%</b><span>of the five countries' population, with the lowest average life expectancy</span></p>
           <ul class="tags"><li>SQL</li><li>SQLite</li><li>window functions</li></ul>
@@ -203,15 +140,91 @@
     </div>
   </section>
 
+  <section class="train" id="training">
+    <div class="wrap">
+      <div class="train-head reveal">
+        <p class="label">Training</p>
+        <h2>Practice pieces on public data.</h2>
+        <p class="sec-sub">Three exercises on World Bank data. Nobody hired me for these, and I keep them here because they show how I check a number before I report it.</p>
+      </div>
+
+      <article class="proj alt reveal">
+        <div class="proj-text">
+          <p class="proj-num">04</p>
+          <p class="proj-kicker">Training · World Bank</p>
+          <h3>Egypt's economy, 2000 to 2024</h3>
+          <p class="need">Anyone budgeting in Egypt needed to know whether prices were rising faster than before, and whether the growth reached jobs. Inflation averaged 7.9% a year in 2000–2010 and 17.4% in 2017–2024 while growth recovered and unemployment fell, so the growth was not felt in prices.</p>
+          <p class="proj-desc">Inflation, GDP growth and unemployment over 25 years, pulled from the World Bank API. Three charts, the CSV, and the Python script that fetches the numbers again so anyone can check them.</p>
+          <p class="stat"><b>7.9% → 17.4%</b><span>average inflation, 2000–2010 against 2017–2024</span></p>
+          <ul class="tags"><li>Python</li><li>World Bank API</li><li>SVG charts</li></ul>
+          <p class="proj-links">
+            <a href="https://welcome789000-sys.github.io/egypt-economy/">Open project <span class="arr">↗</span></a>
+            <a href="https://github.com/welcome789000-sys/welcome789000-sys.github.io/tree/main/egypt-economy">Code</a>
+          </p>
+        </div>
+        <figure class="proj-shot">
+          <div class="frame">
+            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">welcome789000-sys.github.io/egypt-economy</span></div>
+            <img src="assets/shots/egypt.png" alt="Annual consumer price inflation in Egypt, 2000 to 2024, with the 2017 and 2023 peaks marked" loading="lazy">
+          </div>
+        </figure>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-text">
+          <p class="proj-num">05</p>
+          <p class="proj-kicker">Training · World Bank</p>
+          <h3>Internet use: Egypt against four countries</h3>
+          <p class="need">The question was how fast Egypt caught up online, and where it stands now. It went from 0.6% of people online in 2000 to 74% in 2023, and it is still last of the five, 26 points behind Saudi Arabia.</p>
+          <p class="proj-desc">How fast Egypt caught up from almost nothing in 2000, and where it stands next to Morocco, Türkiye, Saudi Arabia and Jordan. One chart, one table, and the script behind both.</p>
+          <p class="stat"><b>0.6% → 74%</b><span>of people online between 2000 and 2023, still the lowest of the five</span></p>
+          <ul class="tags"><li>Python</li><li>World Bank API</li><li>comparison</li></ul>
+          <p class="proj-links">
+            <a href="https://welcome789000-sys.github.io/internet-use/">Open project <span class="arr">↗</span></a>
+            <a href="https://github.com/welcome789000-sys/welcome789000-sys.github.io/tree/main/internet-use">Code</a>
+          </p>
+        </div>
+        <figure class="proj-shot">
+          <div class="frame">
+            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">welcome789000-sys.github.io/internet-use</span></div>
+            <img src="assets/shots/internet.png" alt="Line chart of internet users as a share of the population in Egypt, Morocco, Türkiye, Saudi Arabia and Jordan" loading="lazy">
+          </div>
+        </figure>
+      </article>
+
+      <article class="proj alt reveal">
+        <div class="proj-text">
+          <p class="proj-num">06</p>
+          <p class="proj-kicker">Training · Excel · World Bank</p>
+          <h3>Income and life expectancy, Egypt and four countries</h3>
+          <p class="need">Egypt's income per person grew 210% between 2000 and 2022, and the question was whether people lived longer for it. Life expectancy gained 3.7 years, the smallest gain of the five, so the money did not buy the years its neighbours got.</p>
+          <p class="proj-desc">A workbook built on World Bank data with SUMIFS, named ranges and charts, plus a Python script that regenerates the same numbers in LibreOffice so the file can be checked. Download it and change any figure.</p>
+          <p class="stat"><b>+3.7 years</b><span>life expectancy gain from 2000 to 2022, the smallest of the five countries</span></p>
+          <ul class="tags"><li>Excel</li><li>SUMIFS</li><li>charts</li></ul>
+          <p class="proj-links">
+            <a href="https://welcome789000-sys.github.io/income-life-excel/">Open project <span class="arr">↗</span></a>
+            <a href="https://github.com/welcome789000-sys/welcome789000-sys.github.io/tree/main/income-life-excel">Code</a>
+          </p>
+        </div>
+        <figure class="proj-shot">
+          <div class="frame">
+            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">welcome789000-sys.github.io/income-life-excel</span></div>
+            <img src="assets/shots/income.png" alt="Bar chart of life expectancy gain from 2000 to 2022 for Morocco, Türkiye, Jordan, Saudi Arabia and Egypt" loading="lazy">
+          </div>
+        </figure>
+      </article>
+    </div>
+  </section>
+
   <section class="about" id="about">
     <div class="wrap about-grid">
       <div class="reveal">
-        <p class="label"><span lang="ar" dir="rtl">عني</span> <span class="slash">/</span> About</p>
+        <p class="label">About</p>
         <h2>How I work</h2>
         <p>I work from Rashid, Egypt. Most of this job is boring on purpose: open the file, read the rows, decide what counts as a sale, and write down what I removed.</p>
         <p>The projects here use public data from the World Bank and the UCI repository, plus one synthetic set I built to practise on. Each page shows the numbers, the source and the limits of what that data can say.</p>
         <p>I would rather give you a smaller number I can defend than a bigger one I can't.</p>
-        <p class="about-ar" lang="ar" dir="rtl">مفيش رقم هنا من غير مصدر، وكل حاجة تقدر تفتحها وتتأكد منها بنفسك.</p>
+        <p class="about-note">No figure here without a source. Every cleaning log, CSV and script is in the repo, so you can open it and check me.</p>
       </div>
       <div class="skills reveal">
         <p class="label">What I use</p>
@@ -228,8 +241,8 @@
 
   <section class="contact" id="contact">
     <div class="wrap">
-      <p class="label light">تواصل <span class="slash">/</span> Contact</p>
-      <h2 class="contact-h">عندك شغل، مشروع، أو بيانات محتاجة تتظبط؟</h2>
+      <p class="label light">Contact</p>
+      <h2 class="contact-h">Have work, a project, or a file that needs fixing?</h2>
       <p class="contact-sub">Tell me what the data is and what decision you need to make. I answer in Arabic or English.</p>
       <a class="contact-mail" href="mailto:ahmed.thabet.data@gmail.com">ahmed.thabet.data@gmail.com</a>
       <ul class="contact-links">
@@ -246,7 +259,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <p lang="ar" dir="rtl">أحمد ثابت · رشيد، مصر</p>
+    <p>Ahmed Thabet · Rashid, Egypt</p>
     <p>Last updated December 2026</p>
   </div>
 </footer>
